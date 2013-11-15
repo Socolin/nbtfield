@@ -24,6 +24,12 @@ public:
      */
     long long GetValue() const;
 
+    /**
+     * Accept a visitor, see design patern Visitor
+     * @param v
+     */
+    virtual void Accept(NbtVisitor &v) override;
+
 private:
     long long value;
 };

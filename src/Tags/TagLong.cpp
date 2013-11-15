@@ -1,5 +1,7 @@
 #include "TagLong.h"
 
+#include "NbtVisitor.h"
+
 namespace NBT
 {
 
@@ -20,6 +22,11 @@ TagType::eTagType TagLong::GetType() const
 long long TagLong::GetValue() const
 {
     return value;
+}
+
+void TagLong::Accept(NbtVisitor& v)
+{
+    v.Visit(this);
 }
 
 } /* namespace NBT */

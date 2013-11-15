@@ -37,6 +37,12 @@ public:
      */
     int* TakeData();
 
+    /**
+     * Accept a visitor, see design patern Visitor
+     * @param v
+     */
+    virtual void Accept(NbtVisitor &v) override;
+
 private:
     size_t size;
     int* array;

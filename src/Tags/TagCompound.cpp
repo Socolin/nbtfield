@@ -1,5 +1,7 @@
 #include "TagCompound.h"
 
+#include "NbtVisitor.h"
+
 namespace NBT
 {
 
@@ -9,6 +11,10 @@ TagCompound::TagCompound()
 
 TagCompound::~TagCompound()
 {
+    for (auto itr : tagMap)
+    {
+        delete itr.second;
+    }
 }
 
 TagType::eTagType TagCompound::GetType() const
@@ -34,6 +40,11 @@ Tag* TagCompound::GetTag(const std::string& name) const
 const std::map<std::string, Tag*>& TagCompound::GetTags() const
 {
     return tagMap;
+}
+
+void TagCompound::Accept(NbtVisitor& v)
+{
+    v.Visit(this);
 }
 
 } /* namespace NBT */

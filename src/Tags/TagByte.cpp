@@ -1,5 +1,7 @@
 #include "TagByte.h"
 
+#include "NbtVisitor.h"
+
 namespace NBT
 {
 
@@ -25,6 +27,11 @@ signed char TagByte::GetValue() const
 unsigned char TagByte::GetUValue() const
 {
     return value.u_char;
+}
+
+void TagByte::Accept(NbtVisitor& v)
+{
+    v.Visit(this);
 }
 
 } /* namespace NBT */

@@ -47,6 +47,13 @@ public:
      * @return read only list of tag
      */
     const std::map<std::string, Tag*>& GetTags() const;
+
+    /**
+     * Accept a visitor, see design patern Visitor
+     * @param v
+     */
+    virtual void Accept(NbtVisitor &v) override;
+
 private:
     std::map<std::string, Tag*> tagMap;
 };

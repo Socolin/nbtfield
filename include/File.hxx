@@ -99,6 +99,7 @@ inline Tag* File::readTagCompound() throw (NbtException)
         tag->AddTag(t);
         t = readTag();
     }
+    delete t;
 
     return tag;
 }

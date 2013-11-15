@@ -38,6 +38,12 @@ public:
      */
     TagType::eTagType GetListType() const;
 
+    /**
+     * Accept a visitor, see design patern Visitor
+     * @param v
+     */
+    virtual void Accept(NbtVisitor &v) override;
+
 private:
     TagType::eTagType listType;
     std::vector<Tag*> tagList;

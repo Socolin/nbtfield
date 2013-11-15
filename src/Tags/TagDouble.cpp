@@ -1,5 +1,7 @@
 #include "TagDouble.h"
 
+#include "NbtVisitor.h"
+
 namespace NBT
 {
 
@@ -20,6 +22,11 @@ TagType::eTagType TagDouble::GetType() const
 double TagDouble::GetValue() const
 {
     return value;
+}
+
+void TagDouble::Accept(NbtVisitor& v)
+{
+    v.Visit(this);
 }
 
 } /* namespace NBT */

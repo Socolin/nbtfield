@@ -25,6 +25,7 @@ enum eTagType
 };
 } /* namespace TagType */
 
+class NbtVisitor;
 class Tag
 {
 public:
@@ -55,6 +56,12 @@ public:
      * @return
      */
     const std::string& GetName() const;
+
+    /**
+     * Accept a visitor, see design patern Visitor
+     * @param v
+     */
+    virtual void Accept(NbtVisitor &v) = 0;
 
 protected:
     std::string name;

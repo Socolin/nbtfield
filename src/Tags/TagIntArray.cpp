@@ -1,5 +1,7 @@
 #include "TagIntArray.h"
 
+#include "NbtVisitor.h"
+
 namespace NBT
 {
 
@@ -34,6 +36,11 @@ int* TagIntArray::TakeData()
     int* value = array;
     array = nullptr;
     return value;
+}
+
+void TagIntArray::Accept(NbtVisitor& v)
+{
+    v.Visit(this);
 }
 
 } /* namespace NBT */

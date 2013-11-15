@@ -15,6 +15,7 @@
 #include "TagList.h"
 #include "TagCompound.h"
 #include "TagIntArray.h"
+#include "NbtVisitor.h"
 
 
 

@@ -17,6 +17,11 @@ public:
      */
     TagType::eTagType GetType() const override;
 
+    /**
+     * Accept a visitor, see design patern Visitor
+     * @param v
+     */
+    virtual void Accept(NbtVisitor &v) override;
 };
 
 } /* namespace NBT */

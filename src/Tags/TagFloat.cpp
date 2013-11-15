@@ -1,5 +1,7 @@
 #include "TagFloat.h"
 
+#include "NbtVisitor.h"
+
 namespace NBT
 {
 
@@ -21,6 +23,11 @@ TagType::eTagType TagFloat::GetType() const
 float TagFloat::GetValue() const
 {
     return value;
+}
+
+void TagFloat::Accept(NbtVisitor& v)
+{
+    v.Visit(this);
 }
 
 } /* namespace NBT */

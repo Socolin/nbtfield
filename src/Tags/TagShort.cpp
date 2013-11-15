@@ -1,5 +1,7 @@
 #include "TagShort.h"
 
+#include "NbtVisitor.h"
+
 namespace NBT
 {
 
@@ -20,6 +22,11 @@ TagType::eTagType TagShort::GetType() const
 short TagShort::GetValue() const
 {
     return value;
+}
+
+void TagShort::Accept(NbtVisitor& v)
+{
+    v.Visit(this);
 }
 
 } /* namespace NBT */

@@ -23,6 +23,13 @@ public:
      * @return value as float
      */
     float GetValue() const;
+
+    /**
+     * Accept a visitor, see design patern Visitor
+     * @param v
+     */
+    virtual void Accept(NbtVisitor &v) override;
+
 private:
     float value;
 };

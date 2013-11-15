@@ -1,6 +1,7 @@
 #include "TagList.h"
 
 #include "NbtAssert.h"
+#include "NbtVisitor.h"
 
 namespace NBT
 {
@@ -36,6 +37,11 @@ const std::vector<Tag*>& TagList::GetTagList() const
 TagType::eTagType TagList::GetListType() const
 {
     return listType;
+}
+
+void TagList::Accept(NbtVisitor& v)
+{
+    v.Visit(this);
 }
 
 } /* namespace NBT */

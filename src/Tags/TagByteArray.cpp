@@ -1,5 +1,7 @@
 #include "TagByteArray.h"
 
+#include "NbtVisitor.h"
+
 namespace NBT
 {
 
@@ -34,6 +36,11 @@ char* TagByteArray::TakeData()
     char* value = array;
     array = nullptr;
     return value;
+}
+
+void TagByteArray::Accept(NbtVisitor& v)
+{
+    v.Visit(this);
 }
 
 } /* namespace NBT */

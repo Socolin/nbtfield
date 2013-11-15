@@ -1,0 +1,46 @@
+#ifndef TAGBYTE_H_
+#define TAGBYTE_H_
+
+#include "Tag.h"
+
+namespace NBT
+{
+
+class TagByte : public Tag
+{
+public:
+    TagByte(char value);
+    virtual ~TagByte();
+
+    /**
+     * Get type of tag, see TagType::eTagType for list
+     * @return type of tag
+     */
+    TagType::eTagType GetType() const override;
+
+    /**
+     * Get value of tag
+     * @return value as signed char
+     */
+    signed char GetValue() const;
+
+    /**
+     * Get value of tag as unsigned byte
+     * @return value as unsigned char
+     */
+    unsigned char GetUValue() const;
+
+private:
+    union uChar
+    {
+        char raw_char;
+        signed char s_char;
+        unsigned char u_char;
+    };
+
+    uChar value;
+};
+
+} /* namespace NBT */
+
+#endif /* TAGBYTE_H_ */

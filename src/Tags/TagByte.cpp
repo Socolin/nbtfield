@@ -1,0 +1,30 @@
+#include "TagByte.h"
+
+namespace NBT
+{
+
+TagByte::TagByte(char value)
+{
+    this->value.raw_char = value;
+}
+
+TagByte::~TagByte()
+{
+}
+
+TagType::eTagType TagByte::GetType() const
+{
+    return TagType::TAG_BYTE;
+}
+
+signed char TagByte::GetValue() const
+{
+    return value.s_char;
+}
+
+unsigned char TagByte::GetUValue() const
+{
+    return value.u_char;
+}
+
+} /* namespace NBT */

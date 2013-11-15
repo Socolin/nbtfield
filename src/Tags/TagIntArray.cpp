@@ -1,0 +1,39 @@
+#include "TagIntArray.h"
+
+namespace NBT
+{
+
+TagIntArray::TagIntArray(size_t size)
+    : size(size)
+{
+    array = new int[size];
+}
+
+TagIntArray::~TagIntArray()
+{
+    delete[] array;
+}
+
+TagType::eTagType TagIntArray::GetType() const
+{
+    return TagType::TAG_INT_ARRAY;
+}
+
+int* TagIntArray::GetData() const
+{
+    return array;
+}
+
+size_t TagIntArray::GetSize() const
+{
+    return size;
+}
+
+int* TagIntArray::TakeData()
+{
+    int* value = array;
+    array = nullptr;
+    return value;
+}
+
+} /* namespace NBT */

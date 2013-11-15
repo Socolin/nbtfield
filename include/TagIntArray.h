@@ -1,0 +1,46 @@
+#ifndef TAGINTARRAY_H_
+#define TAGINTARRAY_H_
+
+#include "Tag.h"
+
+namespace NBT
+{
+
+class TagIntArray : public Tag
+{
+public:
+    TagIntArray(size_t size);
+    virtual ~TagIntArray();
+
+    /**
+     * Get type of tag, see TagType::eTagType for list
+     * @return type of tag
+     */
+    TagType::eTagType GetType() const override;
+
+    /**
+     * Get data of array
+     * @return value as float
+     */
+    int* GetData() const;
+
+    /**
+     * Get size of array
+     * @return value as float
+     */
+    size_t GetSize() const;
+
+    /**
+     * Take data, this mean the array will be remove from the tag
+     * array = nullptr, so it will not be free when tag will be deleted
+     * @return pointer to data, must be delete[] after used
+     */
+    int* TakeData();
+
+private:
+    size_t size;
+    int* array;
+};
+
+} /* namespace NBT */
+#endif /* TAGINTARRAY_H_ */

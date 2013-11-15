@@ -1,0 +1,34 @@
+#ifndef TAGSTRING_H_
+#define TAGSTRING_H_
+
+#include "Tag.h"
+
+#include <string>
+
+namespace NBT
+{
+
+class TagString : public Tag
+{
+public:
+    TagString(const std::string& value);
+    virtual ~TagString();
+
+    /**
+     * Get type of tag, see TagType::eTagType for list
+     * @return type of tag
+     */
+    TagType::eTagType GetType() const override;
+
+    /**
+     * Get value of tag
+     * @return value as string
+     */
+    const std::string& GetValue() const;
+
+private:
+    std::string value;
+};
+
+} /* namespace NBT */
+#endif /* TAGSTRING_H_ */

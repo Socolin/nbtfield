@@ -1,0 +1,33 @@
+#ifndef TAGLONG_H_
+#define TAGLONG_H_
+
+#include "Tag.h"
+
+namespace NBT
+{
+
+class TagLong : public Tag
+{
+public:
+    TagLong(long long value);
+    virtual ~TagLong();
+
+    /**
+     * Get type of tag, see TagType::eTagType for list
+     * @return type of tag
+     */
+    TagType::eTagType GetType() const override;
+
+    /**
+     * Get value of tag
+     * @return value as long
+     */
+    long long GetValue() const;
+
+private:
+    long long value;
+};
+
+} /* namespace NBT */
+
+#endif /* TAGLONG_H_ */

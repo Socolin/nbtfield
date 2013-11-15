@@ -1,0 +1,9 @@
+syntax:glob
+*.o
+*.o.fpic
+*.d
+*.a
+*.so
+.cproject
+.project
+.settings

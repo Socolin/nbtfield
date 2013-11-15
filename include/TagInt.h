@@ -1,0 +1,33 @@
+#ifndef TAGINT_H_
+#define TAGINT_H_
+
+#include "Tag.h"
+
+namespace NBT
+{
+
+class TagInt : public Tag
+{
+public:
+    TagInt(int value);
+    virtual ~TagInt();
+
+    /**
+     * Get type of tag, see TagType::eTagType for list
+     * @return type of tag
+     */
+    TagType::eTagType GetType() const override;
+
+    /**
+     * Get value of tag
+     * @return value as int
+     */
+    int GetValue() const;
+
+private:
+    int value;
+};
+
+} /* namespace NBT */
+
+#endif /* TAGINT_H_ */

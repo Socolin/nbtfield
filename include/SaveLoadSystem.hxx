@@ -1,4 +1,4 @@
-#include "File.h"
+#include "SaveLoadSystem.h"
 
 #include <cstring>
 
@@ -16,65 +16,55 @@
 
 namespace NBT
 {
-inline Tag* File::readTagByte() throw (NbtException)
+inline Tag* SaveLoadSystem::readTagByte() throw (NbtException)
 {
     char value = readByte();
     return new TagByte(value);
 }
-inline Tag* File::readTagShort() throw (NbtException)
+inline Tag* SaveLoadSystem::readTagShort() throw (NbtException)
 {
     short value = readShort();
     return new TagShort(value);
 }
-inline Tag* File::readTagInt() throw (NbtException)
+inline Tag* SaveLoadSystem::readTagInt() throw (NbtException)
 {
     int value = readInt();
     return new TagInt(value);
 }
-inline Tag* File::readTagLong() throw (NbtException)
+inline Tag* SaveLoadSystem::readTagLong() throw (NbtException)
 {
     long long value = readLong();
     return new TagLong(value);
 }
-inline Tag* File::readTagFloat() throw (NbtException)
+inline Tag* SaveLoadSystem::readTagFloat() throw (NbtException)
 {
     float value = readFloat();
     return new TagFloat(value);
 }
-inline Tag* File::readTagDouble() throw (NbtException)
+inline Tag* SaveLoadSystem::readTagDouble() throw (NbtException)
 {
     double value = readDouble();
     return new TagDouble(value);
 }
-inline Tag* File::readTagByteArray() throw (NbtException)
+inline Tag* SaveLoadSystem::readTagByteArray() throw (NbtException)
 {
     int size = readInt();
 
     TagByteArray *tagByteArray = new TagByteArray(size);
     char *data = tagByteArray->GetData();
 
-    // Read data from buffer
-    int avaible = (bufferSize - bufferPosition);
-    int toRead = std::min(avaible, size);
-    memmove(data, buffer, toRead);
-    bufferPosition += toRead;
-
-    // If there is not enough data in buffer, read from file missing data
-    if (toRead < size)
-    {
-        gzread(file, data + toRead, size - toRead);
-    }
+    readDataToBuffer(data, size);
 
     return tagByteArray;
 }
 
-inline Tag* File::readTagString() throw (NbtException)
+inline Tag* SaveLoadSystem::readTagString() throw (NbtException)
 {
     std::string value;
     readString(value);
     return new TagString(value);
 }
-inline Tag* File::readTagList() throw (NbtException)
+inline Tag* SaveLoadSystem::readTagList() throw (NbtException)
 {
     char type = readByte();
     int len = readInt();
@@ -89,7 +79,7 @@ inline Tag* File::readTagList() throw (NbtException)
 
     return tag;
 }
-inline Tag* File::readTagCompound() throw (NbtException)
+inline Tag* SaveLoadSystem::readTagCompound() throw (NbtException)
 {
     TagCompound* tag = new TagCompound();
     Tag* t = readTag();
@@ -104,7 +94,14 @@ inline Tag* File::readTagCompound() throw (NbtException)
     return tag;
 }
 
-inline Tag* File::readTagIntArray() throw (NbtException)
+Tag* SaveLoadSystem::TakeRoot()
+{
+    Tag* root_tag = root;
+    root = nullptr;
+    return root_tag;
+}
+
+inline Tag* SaveLoadSystem::readTagIntArray() throw (NbtException)
 {
     int size = readInt();
 

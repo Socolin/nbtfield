@@ -29,7 +29,7 @@ bool Buffer::Load()
         inflatedBufferSize *= 2;
         delete[] inflatedBuffer;
         inflatedBuffer = new uint8_t[inflatedBufferSize];
-        bufferSize = inflatedBufferSize;
+        deflatedSize = inflatedBufferSize;
 
         result = uncompress(inflatedBuffer, &deflatedSize, compressedBuffer, compressedLength);
     }

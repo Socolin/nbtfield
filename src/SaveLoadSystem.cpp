@@ -99,4 +99,11 @@ void SaveLoadSystem::SetRoot(Tag* tag)
     root = tag;
 }
 
+Tag* SaveLoadSystem::TakeRoot()
+{
+    Tag* root_tag = root;
+    root = nullptr;
+    return root_tag;
+}
+
 } /* namespace NBT */

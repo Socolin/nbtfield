@@ -94,13 +94,6 @@ inline Tag* SaveLoadSystem::readTagCompound() throw (NbtException)
     return tag;
 }
 
-Tag* SaveLoadSystem::TakeRoot()
-{
-    Tag* root_tag = root;
-    root = nullptr;
-    return root_tag;
-}
-
 inline Tag* SaveLoadSystem::readTagIntArray() throw (NbtException)
 {
     int size = readInt();

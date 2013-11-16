@@ -63,7 +63,7 @@ void File::readDataToBuffer(char* data, int size) throw (NbtException)
     // Read data from buffer
     int avaible = (bufferSize - bufferPosition);
     int toRead = std::min(avaible, size);
-    memmove(data, buffer, toRead);
+    memmove(data, buffer + bufferPosition, toRead);
     bufferPosition += toRead;
 
     // If there is not enough data in buffer, read from SaveLoadSystem missing data

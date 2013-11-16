@@ -1,14 +1,50 @@
 #ifndef BUFFER_H_
 #define BUFFER_H_
 
+#include "SaveLoadSystem.h"
+
+#define BASE_BUFFER_SIZE 32768
+
 namespace NBT
 {
 
-class Buffer
+class Buffer : public SaveLoadSystem
 {
 public:
-    Buffer();
+    Buffer(uint8_t* compressedBuffer, unsigned int compressedLength);
     virtual ~Buffer();
+
+    /**
+     * Read all tag and define the `root` tag
+     */
+    bool Load() override;
+
+    /**
+     * Write into buffer the tags
+     */
+    void Save() override;
+
+    /**
+     *
+     */
+    void Close() override;
+private:
+    void readBuffer() throw (NbtException) override;
+    void readDataToBuffer(char* data, int size) throw (NbtException) override;
+
+    char readByte() throw (NbtException);
+    short readShort() throw (NbtException);
+    int readInt() throw (NbtException);
+    long long readLong() throw (NbtException);
+    float readFloat() throw (NbtException);
+    double readDouble() throw (NbtException);
+    void readString(std::string& string) throw (NbtException);
+private:
+    uint8_t *compressedBuffer;
+    unsigned int compressedLength;
+    char* buffer;
+    int bufferSize;
+    int bufferPosition;
 };
 
 } /* namespace NBT */

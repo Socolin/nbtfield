@@ -41,18 +41,6 @@ private:
     void readString(std::string& string) throw (NbtException);
 
 private:
-    typedef union
-    {
-        int i;
-        float f;
-    } IntToFloat;
-
-    typedef union
-    {
-        long long i;
-        double f;
-    } LongToDouble;
-private:
     char buffer[BUFFER_SIZE];
     std::string filename;
     gzFile file;

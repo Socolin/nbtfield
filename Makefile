@@ -12,6 +12,7 @@ TARGET_STA=$(TARGET)_static.a
 TARGET_DYN=$(TARGET).so
 # File to compile
 FILES=	Tag.cpp	File.cpp NbtException.cpp NbtVisitor.cpp SaveLoadSystem.cpp	  \
+		Buffer.cpp															  \
 		Tags/TagEnd.cpp Tags/TagByte.cpp Tags/TagByte.cpp Tags/TagShort.cpp   \
 		Tags/TagInt.cpp	Tags/TagLong.cpp  									  \
 		Tags/TagFloat.cpp Tags/TagDouble.cpp Tags/TagByteArray.cpp			  \

@@ -6,6 +6,7 @@
 
 #include "NbtException.h"
 
+#include "TagEnd.h"
 #include "TagByte.h"
 #include "TagShort.h"
 #include "TagInt.h"
@@ -38,12 +39,7 @@ public:
     /**
      * Save all tag from `root`
      */
-    virtual void Save() = 0;
-
-    /**
-     * Close end working on this
-     */
-    virtual void Close() = 0;
+    virtual bool Save() = 0;
 
     Tag* GetRoot() const;
 
@@ -52,9 +48,12 @@ public:
     Tag* TakeRoot();
 
 protected:
+    void readNbtData() throw (NbtException);
+    void writeNbtData() throw (NbtException);
+
+private:
     Tag* readTag() throw (NbtException);
     inline Tag* readTagData(char type) throw (NbtException);
-    void readNbtData() throw (NbtException);
 
     virtual void readBuffer() throw (NbtException) = 0;
     virtual void readDataToBuffer(char* data, int size) throw (NbtException) = 0;
@@ -79,14 +78,30 @@ protected:
     Tag* readTagCompound() throw (NbtException);
     Tag* readTagIntArray() throw (NbtException);
 private:
-//    virtual void writeByte(char value) throw (NbtException) = 0;
-//    virtual void writeShort(short value) throw (NbtException) = 0;
-//    virtual void writeInt(int value) throw (NbtException) = 0;
-//    virtual void writeLong(long long value) throw (NbtException) = 0;
-//    virtual void writeFloat(float value) throw (NbtException) = 0;
-//    virtual void writeDouble(double value) throw (NbtException) = 0;
-//    virtual void writeString(const std::string& string) throw (NbtException) = 0;
-//    virtual void writeBuffer(const char* data, size_t size) throw (NbtException) = 0;
+    inline void writeTag(Tag* tag) throw (NbtException);
+    inline void writeTagData(Tag* tag) throw (NbtException);
+
+    virtual void writeByte(char value) throw (NbtException) = 0;
+    virtual void writeShort(short value) throw (NbtException) = 0;
+    virtual void writeInt(int value) throw (NbtException) = 0;
+    virtual void writeLong(long long value) throw (NbtException) = 0;
+    virtual void writeFloat(float value) throw (NbtException) = 0;
+    virtual void writeDouble(double value) throw (NbtException) = 0;
+    virtual void writeString(const std::string& string) throw (NbtException) = 0;
+    virtual void writeBuffer(const char* data, size_t size) throw (NbtException) = 0;
+
+    void writeTag(TagEnd* tag) throw (NbtException);
+    void writeTag(TagByte* tag) throw (NbtException);
+    void writeTag(TagShort* tag) throw (NbtException);
+    void writeTag(TagInt* tag) throw (NbtException);
+    void writeTag(TagLong* tag) throw (NbtException);
+    void writeTag(TagFloat* tag) throw (NbtException);
+    void writeTag(TagDouble* tag) throw (NbtException);
+    void writeTag(TagByteArray* tag) throw (NbtException);
+    void writeTag(TagString* tag) throw (NbtException);
+    void writeTag(TagList* tag) throw (NbtException);
+    void writeTag(TagCompound* tag) throw (NbtException);
+    void writeTag(TagIntArray* tag) throw (NbtException);
 
 protected:
     typedef union
@@ -100,7 +115,7 @@ protected:
         long long i;
         double f;
     } LongToDouble;
-private:
+protected:
     Tag* root;
 };
 

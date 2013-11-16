@@ -20,10 +20,20 @@ int main(int argc, char **argv) {
     else
     {
         std::cout << "File loaded" << std::endl;
-        NBT::Tag* tag = file.GetRoot();
+        NBT::Tag* tag = file.TakeRoot();
         NBT::NBTPrettyPrinter p;
         tag->Accept(p);
+
+        NBT::File file2("tmp.dat");
+        file2.SetRoot(tag);
+        if (!file2.Save())
+        {
+            std::cerr << "Error while saving file" << std::endl;
+        }
+        else
+        {
+            std::cout << "File saved" << std::endl;
+        }
     }
-    file.Close();
 
 }

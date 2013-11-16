@@ -22,13 +22,9 @@ public:
     /**
      * Save all tag from `root` in file
      */
-    void Save() override;
+    bool Save() override;
 
-    /**
-     * Close the file
-     */
-    void Close() override;
-private:
+protected:
     void readBuffer() throw (NbtException) override;
     void readDataToBuffer(char* data, int size) throw (NbtException) override;
 
@@ -40,7 +36,30 @@ private:
     double readDouble() throw (NbtException) override;
     void readString(std::string& string) throw (NbtException) override;
 
+    void writeByte(char value) throw (NbtException) override;
+    void writeShort(short value) throw (NbtException) override;
+    void writeInt(int value) throw (NbtException) override;
+    void writeLong(long long value) throw (NbtException) override;
+    void writeFloat(float value) throw (NbtException) override;
+    void writeDouble(double value) throw (NbtException) override;
+    void writeString(const std::string& string) throw (NbtException) override;
+    void writeBuffer(const char* data, size_t size) throw (NbtException) override;
 private:
+    /**
+     * Close the file
+     */
+    void close();
+
+    void writeFlush() throw (NbtException);
+private:
+    enum eMode
+    {
+        MODE_NONE,
+        MODE_WRITING,
+        MODE_READING,
+    };
+private:
+    eMode mode;
     char buffer[BUFFER_SIZE];
     std::string filename;
     gzFile file;

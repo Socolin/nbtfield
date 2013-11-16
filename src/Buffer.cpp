@@ -51,13 +51,10 @@ bool Buffer::Load()
     return true;
 }
 
-void Buffer::Save()
+bool Buffer::Save()
 {
     // TODO
-}
-
-void Buffer::Close()
-{
+    return false;
 }
 
 void Buffer::readDataToBuffer(char* data, int size) throw (NbtException)
@@ -166,6 +163,38 @@ void Buffer::readString(std::string& string) throw (NbtException)
         readed += toRead;
     }
 
+}
+
+void Buffer::writeByte(char value) throw (NbtException)
+{
+}
+
+void Buffer::writeShort(short value) throw (NbtException)
+{
+}
+
+void Buffer::writeInt(int value) throw (NbtException)
+{
+}
+
+void Buffer::writeLong(long long value) throw (NbtException)
+{
+}
+
+void Buffer::writeFloat(float value) throw (NbtException)
+{
+}
+
+void Buffer::writeDouble(double value) throw (NbtException)
+{
+}
+
+void Buffer::writeString(const std::string& string) throw (NbtException)
+{
+}
+
+void Buffer::writeBuffer(const char* data, size_t size) throw (NbtException)
+{
 }
 
 } /* namespace NBT */

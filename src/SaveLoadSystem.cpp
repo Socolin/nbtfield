@@ -40,6 +40,12 @@ void SaveLoadSystem::readNbtData() throw (NbtException)
     root = readTag();
 }
 
+void SaveLoadSystem::writeNbtData() throw (NbtException)
+{
+    assert(root != nullptr);
+    writeTag(root);
+}
+
 Tag* SaveLoadSystem::GetRoot() const
 {
     return root;
@@ -150,5 +156,80 @@ inline Tag* SaveLoadSystem::readTagIntArray() throw (NbtException)
     return tagIntArray;
 }
 
+void SaveLoadSystem::writeTag(TagEnd* /*tag*/) throw (NbtException)
+{
+}
+
+void SaveLoadSystem::writeTag(TagByte* tag) throw (NbtException)
+{
+    writeByte(tag->GetValue());
+}
+
+void SaveLoadSystem::writeTag(TagShort* tag) throw (NbtException)
+{
+    writeShort(tag->GetValue());
+}
+
+void SaveLoadSystem::writeTag(TagInt* tag) throw (NbtException)
+{
+    writeInt(tag->GetValue());
+}
+
+void SaveLoadSystem::writeTag(TagLong* tag) throw (NbtException)
+{
+    writeLong(tag->GetValue());
+}
+
+void SaveLoadSystem::writeTag(TagFloat* tag) throw (NbtException)
+{
+    writeFloat(tag->GetValue());
+}
+
+void SaveLoadSystem::writeTag(TagDouble* tag) throw (NbtException)
+{
+    writeDouble(tag->GetValue());
+}
+
+void SaveLoadSystem::writeTag(TagByteArray* tag) throw (NbtException)
+{
+    writeInt(tag->GetSize());
+    writeBuffer(tag->GetData(), tag->GetSize());
+}
+
+void SaveLoadSystem::writeTag(TagString* tag) throw (NbtException)
+{
+    writeString(tag->GetValue());
+}
+
+void SaveLoadSystem::writeTag(TagList* tag) throw (NbtException)
+{
+    writeByte(tag->GetListType());
+    writeInt(tag->GetTagList().size());
+    for (Tag* tagItr : tag->GetTagList())
+    {
+        writeTagData(tagItr);
+    }
+}
+
+void SaveLoadSystem::writeTag(TagCompound* tag) throw (NbtException)
+{
+    auto tagList = tag->GetTags();
+    for (auto tagItr : tagList)
+    {
+        writeTag(tagItr.second);
+    }
+    writeByte(TagType::TAG_END);
+}
+
+void SaveLoadSystem::writeTag(TagIntArray* tag) throw (NbtException)
+{
+    int size = tag->GetSize();
+    writeInt(size);
+    int* data = tag->GetData();
+    for (int i = 0; i < size; i++)
+    {
+        writeInt(data[i]);
+    }
+}
 
 } /* namespace NBT */

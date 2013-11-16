@@ -9,7 +9,8 @@ namespace NBT
 {
 
 File::File(const std::string& filename)
-    : filename(filename)
+    : mode(MODE_NONE)
+    , filename(filename)
     , file(nullptr)
     , bufferSize(0)
     , bufferPosition(0)
@@ -29,6 +30,7 @@ bool File::Load()
 {
     assert(file == nullptr);
     file = gzopen(filename.c_str(), "r");
+    mode = MODE_READING;
     if (file == nullptr)
     {
         return false;
@@ -39,23 +41,52 @@ bool File::Load()
     }
     catch (NbtException &e)
     {
+        close();
         return false;
     }
+    close();
     return true;
 }
 
-void File::Save()
+bool File::Save()
 {
     assert(file == nullptr);
-    gzopen(filename.c_str(), "w");
-    // TODO
+    assert(root != nullptr);
+
+    mode = MODE_WRITING;
+    if (file != nullptr)
+    {
+        close();
+    }
+    file = gzopen(filename.c_str(), "w");
+    gzsetparams(file, Z_DEFAULT_COMPRESSION ,Z_DEFAULT_STRATEGY);
+
+    bufferPosition = 0;
+    bufferSize = BUFFER_SIZE;
+
+    try
+    {
+        writeNbtData();
+        writeFlush();
+    }
+    catch (NbtException &e)
+    {
+        close();
+        return false;
+    }
+
+    close();
+    return true;
 }
 
-void File::Close()
+void File::close()
 {
     assert(file != nullptr);
+    if (mode == MODE_WRITING)
+        gzflush(file, Z_FINISH);
     gzclose(file);
     file = nullptr;
+    mode = MODE_NONE;
 }
 
 void File::readDataToBuffer(char* data, int size) throw (NbtException)
@@ -193,6 +224,111 @@ void File::readString(std::string& string) throw (NbtException)
         readed += toRead;
     }
 
+}
+
+void File::writeByte(char value) throw (NbtException)
+{
+    if (bufferPosition + 1 >= bufferSize)
+    {
+        writeFlush();
+    }
+    buffer[bufferPosition++] = value;
+}
+
+void File::writeShort(short value) throw (NbtException)
+{
+    if (bufferPosition + 2 >= bufferSize)
+    {
+        writeFlush();
+    }
+
+    short writeValue = htobe16(value);
+    *((short*) (&buffer[bufferPosition])) = writeValue;
+    bufferPosition += 2;
+}
+
+void File::writeInt(int value) throw (NbtException)
+{
+    if (bufferPosition + 4 >= bufferSize)
+    {
+        writeFlush();
+    }
+
+    int writeValue = htobe32(value);
+    *((int*) (&buffer[bufferPosition])) = writeValue;
+    bufferPosition += 4;
+}
+
+void File::writeLong(long long value) throw (NbtException)
+{
+    if (bufferPosition + 8 >= bufferSize)
+    {
+        writeFlush();
+    }
+
+    long long writeValue = htobe64(value);
+    *((long long*) (&buffer[bufferPosition])) = writeValue;
+    bufferPosition += 8;
+}
+
+void File::writeFloat(float value) throw (NbtException)
+{
+    IntToFloat itf;
+    itf.f = value;
+    writeInt(itf.i);
+}
+
+void File::writeDouble(double value) throw (NbtException)
+{
+    LongToDouble dbl;
+    dbl.f = value;
+    writeLong(dbl.i);
+}
+
+void File::writeString(const std::string& string) throw (NbtException)
+{
+    writeShort(string.size());
+    int stringSize =  string.size();
+    if (bufferPosition + stringSize >= bufferSize)
+    {
+        writeFlush();
+    }
+    if (bufferPosition + stringSize >= bufferSize)
+    {
+        writeBuffer(string.data(), stringSize);
+    }
+    else
+    {
+        memcpy(&buffer[bufferPosition], string.data(), stringSize);
+        bufferPosition += stringSize    ;
+    }
+}
+
+void File::writeBuffer(const char* data, size_t size) throw (NbtException)
+{
+    if (size > 0)
+    {
+        writeFlush();
+        size_t written = gzwrite(file, data, size);
+        if (written != size)
+        {
+            throw NbtException("writeBuffer: written != size");
+        }
+    }
+}
+
+void File::writeFlush() throw (NbtException)
+{
+    if (bufferPosition > 0)
+    {
+        int written = gzwrite(file, buffer, bufferPosition);
+
+        if (written != bufferPosition)
+        {
+            throw NbtException("writeFlush: written != bufferPosition");
+        }
+        bufferPosition = 0;
+    }
 }
 
 } /* namespace NBT */

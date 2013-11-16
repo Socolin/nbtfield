@@ -14,4 +14,4 @@ $(TARGET):$(OBJS)
 	$(CXX) $(LDFLAGS) $^ $(LDLIBS) -o $@
 
 clean:
-	$(RM) $(TARGET)
+	$(RM) $(TARGET) $(OBJS)

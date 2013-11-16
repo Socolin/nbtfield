@@ -6,6 +6,18 @@
 
 #include "NbtException.h"
 
+#include "TagByte.h"
+#include "TagShort.h"
+#include "TagInt.h"
+#include "TagLong.h"
+#include "TagFloat.h"
+#include "TagDouble.h"
+#include "TagByteArray.h"
+#include "TagString.h"
+#include "TagList.h"
+#include "TagCompound.h"
+#include "TagIntArray.h"
+
 #define BUFFER_SIZE 2048
 
 namespace NBT
@@ -41,7 +53,7 @@ public:
 
 protected:
     Tag* readTag() throw (NbtException);
-    Tag* readTagData(char type) throw (NbtException);
+    inline Tag* readTagData(char type) throw (NbtException);
     void readNbtData() throw (NbtException);
 
     virtual void readBuffer() throw (NbtException) = 0;
@@ -55,17 +67,26 @@ protected:
     virtual double readDouble() throw (NbtException) = 0;
     virtual void readString(std::string& string) throw (NbtException) = 0;
 
-    inline Tag* readTagByte() throw (NbtException);
-    inline Tag* readTagShort() throw (NbtException);
-    inline Tag* readTagInt() throw (NbtException);
-    inline Tag* readTagLong() throw (NbtException);
-    inline Tag* readTagFloat() throw (NbtException);
-    inline Tag* readTagDouble() throw (NbtException);
-    inline Tag* readTagByteArray() throw (NbtException);
-    inline Tag* readTagString() throw (NbtException);
-    inline Tag* readTagList() throw (NbtException);
-    inline Tag* readTagCompound() throw (NbtException);
-    inline Tag* readTagIntArray() throw (NbtException);
+    Tag* readTagByte() throw (NbtException);
+    Tag* readTagShort() throw (NbtException);
+    Tag* readTagInt() throw (NbtException);
+    Tag* readTagLong() throw (NbtException);
+    Tag* readTagFloat() throw (NbtException);
+    Tag* readTagDouble() throw (NbtException);
+    Tag* readTagByteArray() throw (NbtException);
+    Tag* readTagString() throw (NbtException);
+    Tag* readTagList() throw (NbtException);
+    Tag* readTagCompound() throw (NbtException);
+    Tag* readTagIntArray() throw (NbtException);
+private:
+//    virtual void writeByte(char value) throw (NbtException) = 0;
+//    virtual void writeShort(short value) throw (NbtException) = 0;
+//    virtual void writeInt(int value) throw (NbtException) = 0;
+//    virtual void writeLong(long long value) throw (NbtException) = 0;
+//    virtual void writeFloat(float value) throw (NbtException) = 0;
+//    virtual void writeDouble(double value) throw (NbtException) = 0;
+//    virtual void writeString(const std::string& string) throw (NbtException) = 0;
+//    virtual void writeBuffer(const char* data, size_t size) throw (NbtException) = 0;
 
 protected:
     typedef union

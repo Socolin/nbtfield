@@ -32,13 +32,13 @@ private:
     void readBuffer() throw (NbtException) override;
     void readDataToBuffer(char* data, int size) throw (NbtException) override;
 
-    char readByte() throw (NbtException);
-    short readShort() throw (NbtException);
-    int readInt() throw (NbtException);
-    long long readLong() throw (NbtException);
-    float readFloat() throw (NbtException);
-    double readDouble() throw (NbtException);
-    void readString(std::string& string) throw (NbtException);
+    char readByte() throw (NbtException) override;
+    short readShort() throw (NbtException) override;
+    int readInt() throw (NbtException) override;
+    long long readLong() throw (NbtException) override;
+    float readFloat() throw (NbtException) override;
+    double readDouble() throw (NbtException) override;
+    void readString(std::string& string) throw (NbtException) override;
 
 private:
     char buffer[BUFFER_SIZE];

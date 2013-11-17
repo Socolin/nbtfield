@@ -15,7 +15,7 @@ int main(int argc, char **argv) {
 
     if (!file.Load())
     {
-        std::cerr << "Error while loading file" << std::endl;
+        std::cerr << "Error while loading file: " << file.GetLastErrorMessage() << std::endl;
     }
     else
     {
@@ -28,7 +28,7 @@ int main(int argc, char **argv) {
         file2.SetRoot(tag);
         if (!file2.Save())
         {
-            std::cerr << "Error while saving file" << std::endl;
+            std::cerr << "Error while saving file: " << file2.GetLastErrorMessage() << std::endl;
         }
         else
         {

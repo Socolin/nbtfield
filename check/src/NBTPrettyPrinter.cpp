@@ -35,10 +35,22 @@ std::basic_ostream<charT, traits>& endl_ind(std::basic_ostream<charT, traits>& s
     stream.put(stream.widen('\n'));
     while (indent)
     {
-        stream.put(stream.widen('\t'));
+        stream << "    ";
         indent--;
     }
     stream.flush();
+    return stream;
+}
+
+template<class charT, class traits>
+std::basic_ostream<charT, traits>& ind(std::basic_ostream<charT, traits>& stream)
+{
+    int indent = stream.iword(get_indent_index());
+    while (indent)
+    {
+        stream << "    ";
+        indent--;
+    }
     return stream;
 }
 
@@ -52,76 +64,74 @@ NBTPrettyPrinter::~NBTPrettyPrinter()
 
 void NBTPrettyPrinter::Visit(TagEnd* t)
 {
-    std::cout << "TagEnd \"" << t->GetName() << "\"" << endl_ind;
+    std::cout << ind << "TagEnd \"" << t->GetName() << "\"" << std::endl;
 }
 
 void NBTPrettyPrinter::Visit(TagByte* t)
 {
-    std::cout << "TagByte \"" << t->GetName() << "\" = " << int(t->GetValue()) << endl_ind;
+    std::cout << ind << "TagByte \"" << t->GetName() << "\" = " << int(t->GetValue()) << std::endl;
 }
 
 void NBTPrettyPrinter::Visit(TagShort* t)
 {
-    std::cout << "TagShort \"" << t->GetName() << "\" = " << t->GetValue() << endl_ind;
+    std::cout << ind << "TagShort \"" << t->GetName() << "\" = " << t->GetValue() << std::endl;
 }
 
 void NBTPrettyPrinter::Visit(TagInt* t)
 {
-    std::cout << "TagInt \"" << t->GetName() << "\" = " << t->GetValue() << endl_ind;
+    std::cout << ind << "TagInt \"" << t->GetName() << "\" = " << t->GetValue() << std::endl;
 }
 
 void NBTPrettyPrinter::Visit(TagLong* t)
 {
-    std::cout << "TagLong \"" << t->GetName() << "\" = " << t->GetValue() << endl_ind;
+    std::cout << ind << "TagLong \"" << t->GetName() << "\" = " << t->GetValue() << std::endl;
 }
 
 void NBTPrettyPrinter::Visit(TagFloat* t)
 {
-    std::cout << "TagFloat \"" << t->GetName() << "\" = " << t->GetValue() << endl_ind;
+    std::cout << ind << "TagFloat \"" << t->GetName() << "\" = " << t->GetValue() << std::endl;
 }
 
 void NBTPrettyPrinter::Visit(TagDouble* t)
 {
-    std::cout << "TagDouble \"" << t->GetName() << "\" = " << t->GetValue() << endl_ind;
+    std::cout << ind << "TagDouble \"" << t->GetName() << "\" = " << t->GetValue() << std::endl;
 }
 
 void NBTPrettyPrinter::Visit(TagByteArray* t)
 {
-    std::cout << "TagByteArray \"" << t->GetName() << "\" size:" << t->GetSize() << "" << endl_ind;
+    std::cout << ind << "TagByteArray \"" << t->GetName() << "\" size:" << t->GetSize() << "" << std::endl;
 }
 
 void NBTPrettyPrinter::Visit(TagString* t)
 {
-    std::cout << "TagString \"" << t->GetName() << "\" = \"" << t->GetValue() << "\"" << endl_ind;
+    std::cout << ind << "TagString \"" << t->GetName() << "\" = \"" << t->GetValue() << "\"" << std::endl;
 }
 
 void NBTPrettyPrinter::Visit(TagList* t)
 {
-    std::cout << "TagList \"" << t->GetName() << "\"" << endl_ind;
-    std::cout << "{" << inc_ind << endl_ind;
+    std::cout << ind << "TagList \"" << t->GetName() << "\"" << std::endl;
+    std::cout << ind << "{" << inc_ind << std::endl;
     for (auto tagItr : t->GetTagList())
     {
         tagItr->Accept(*this);
     }
-    std::cout << dec_ind << endl_ind;
-    std::cout << "}" << endl_ind;
+    std::cout << dec_ind << ind << "}" << std::endl;
 }
 
 void NBTPrettyPrinter::Visit(TagCompound* t)
 {
-    std::cout << "TagCompound \"" << t->GetName() << "\"" << endl_ind;
-    std::cout << "{" << inc_ind << endl_ind;
+    std::cout << ind << "TagCompound \"" << t->GetName() << "\"" << std::endl;
+    std::cout << ind << "{" << inc_ind << std::endl;
     for (auto tagItr : t->GetTags())
     {
         tagItr.second->Accept(*this);
     }
-    std::cout << dec_ind << endl_ind;
-    std::cout << "}" << endl_ind;
+    std::cout << dec_ind << ind << "}" << std::endl;
 }
 
 void NBTPrettyPrinter::Visit(TagIntArray* t)
 {
-    std::cout << "TagIntArray \"" << t->GetName() << "\" size:" << t->GetSize() << "" << endl_ind;
+    std::cout << ind << "TagIntArray \"" << t->GetName() << "\" size:" << t->GetSize() << "" << std::endl;
 }
 
 } /* namespace NBT */

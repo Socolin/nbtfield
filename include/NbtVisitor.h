@@ -17,6 +17,10 @@ class TagList;
 class TagCompound;
 class TagIntArray;
 
+/**
+ * Interface that must implement all visitor to visit a nbt tag.
+ * Cf: Design patern visitor
+ */
 class NbtVisitor
 {
 public:

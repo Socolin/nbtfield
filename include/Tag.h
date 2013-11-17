@@ -26,6 +26,10 @@ enum eTagType
 } /* namespace TagType */
 
 class NbtVisitor;
+/**
+ * This abstract class represent a Nbt tag.
+ * A tag can have a name, and can contain data depending on his type.
+ */
 class Tag
 {
 public:

@@ -6,46 +6,81 @@
 
 #include "NbtException.h"
 
-#include "TagEnd.h"
-#include "TagByte.h"
-#include "TagShort.h"
-#include "TagInt.h"
-#include "TagLong.h"
-#include "TagFloat.h"
-#include "TagDouble.h"
-#include "TagByteArray.h"
-#include "TagString.h"
-#include "TagList.h"
-#include "TagCompound.h"
-#include "TagIntArray.h"
-
 #define BUFFER_SIZE 2048
 
 namespace NBT
 {
 
 class Tag;
+class TagEnd;
+class TagByte;
+class TagShort;
+class TagInt;
+class TagLong;
+class TagFloat;
+class TagDouble;
+class TagByteArray;
+class TagString;
+class TagList;
+class TagCompound;
+class TagIntArray;
+
+/**
+ * Abstract class for managing loading and saving nbt data.
+ * Source of data does not matter in this class, it just
+ * implement how to read and store nbt data in memory.
+ * So you can Save or Load nbt data, if you load data, result
+ * will be set in `root` so you can get loaded nbt data here.
+ * If you want save data, you must provide root tag first then
+ * save.
+ * Inherited classes will implement source and destination
+ * of the nbt (like file or memory buffer).
+ */
 class SaveLoadSystem
 {
 public:
     SaveLoadSystem();
+    SaveLoadSystem(Tag* root);
     virtual ~SaveLoadSystem();
 
     /**
      * Read all tag and define the `root` tag
+     * @return true if no error occur
      */
     virtual bool Load() = 0;
 
     /**
      * Save all tag from `root`
+     * @return true if no error occur, else you can can
      */
     virtual bool Save() = 0;
 
+    /**
+     * Get root pointer, be carefull, when this object will be destroy,
+     * de root tag will be deleted to.
+     * @return
+     */
     Tag* GetRoot() const;
 
+    /**
+     * Define the root tag, it must be set before you save
+     * data, or can be give at the constructor
+     * @param tag the tag to save
+     */
     void SetRoot(Tag* tag);
 
+    /**
+     * Get the root pointer, and set this to null so
+     * when object will be destroy, the tag will not be delete.
+     * @return the root tag
+     */
     Tag* TakeRoot();
+
+    /**
+     * If an error occur, you can call this method to get reason of the error.
+     * @return an error message, or empty string if no error occur
+     */
+    std::string GetLastErrorMessage();
 
 protected:
     void readNbtData() throw (NbtException);
@@ -115,7 +150,9 @@ protected:
         long long i;
         double f;
     } LongToDouble;
-protected:
+
+    std::string errorMessage;
+private:
     Tag* root;
 };
 

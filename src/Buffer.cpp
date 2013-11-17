@@ -1,17 +1,31 @@
 #include "Buffer.h"
 
 #include <cassert>
-#include <zlib.h>
 
 namespace NBT
 {
+
+const size_t preallocBufferBaseSize = 32768;
 
 __thread u_int8_t* Buffer::preallocatedBuffer = nullptr;
 
 Buffer::Buffer(uint8_t* compressedBuffer, unsigned int compressedLength)
     : mode(MODE_NONE)
+    , lastMode(MODE_NONE)
     , compressedBuffer(compressedBuffer)
     , compressedLength(compressedLength)
+    , buffer(nullptr)
+    , bufferSize(0)
+    , bufferPosition(0)
+{
+}
+
+Buffer::Buffer(Tag *root)
+    : SaveLoadSystem(root)
+    , mode(MODE_NONE)
+    , lastMode(MODE_NONE)
+    , compressedBuffer(nullptr)
+    , compressedLength(0)
     , buffer(nullptr)
     , bufferSize(0)
     , bufferPosition(0)
@@ -37,13 +51,15 @@ void Buffer::allocateMoreMemory()
 
 bool Buffer::Load()
 {
+    assert(compressedBuffer != nullptr);
     assert(mode == MODE_NONE);
     mode = MODE_READING;
+    lastMode = MODE_NONE;
 
     if (preallocatedBuffer == nullptr)
     {
-        preallocatedBuffer = static_cast<uint8_t*>(malloc(PREALLOC_BUFFER_BASE_SIZE));
-        preallocatedBufferSize = PREALLOC_BUFFER_BASE_SIZE;
+        preallocatedBuffer = static_cast<uint8_t*>(malloc(preallocBufferBaseSize));
+        preallocatedBufferSize = preallocBufferBaseSize;
     }
     size_t deflatedSize = preallocatedBufferSize;
 
@@ -58,6 +74,7 @@ bool Buffer::Load()
     if (result != Z_STREAM_END && result!= Z_OK)
     {
         mode = MODE_NONE;
+        errorMessage = "Error while uncompressing data from buffer, bad formated buffer ?";
         return false;
     }
 
@@ -70,48 +87,71 @@ bool Buffer::Load()
     }
     catch (NbtException &e)
     {
+        errorMessage = std::string(e.what());
         mode = MODE_NONE;
         return false;
     }
 
     mode = MODE_NONE;
+    lastMode = MODE_READING;
     return true;
 }
 
 bool Buffer::Save()
 {
     assert(mode == MODE_NONE);
+    assert(GetRoot() != nullptr);
+
     mode = MODE_WRITING;
+    lastMode = MODE_NONE;
 
     if (preallocatedBuffer == nullptr)
     {
-        preallocatedBuffer = static_cast<uint8_t*>(malloc(PREALLOC_BUFFER_BASE_SIZE));
-        preallocatedBufferSize = PREALLOC_BUFFER_BASE_SIZE;
+        preallocatedBuffer = static_cast<uint8_t*>(malloc(preallocBufferBaseSize));
+        preallocatedBufferSize = preallocBufferBaseSize;
     }
 
     buffer = reinterpret_cast<char*>(preallocatedBufferSize);
     bufferSize = preallocatedBufferSize;
 
-    writeNbtData();
+    try
+    {
+        writeNbtData();
+    }
+    catch (NbtException &e)
+    {
+        mode = MODE_NONE;
+        return false;
+    }
 
+    lastMode = MODE_WRITING;
     mode = MODE_NONE;
     return false;
 }
 
 
-char* Buffer::GetCompressedBuffer(uLongf& len)
+char* Buffer::GetCompressedBuffer(uLongf& outLen)
 {
-    len = bufferPosition + 64;
-    char* buffer = new char[len];
-    compress(reinterpret_cast<uint8_t*>(buffer), &len, reinterpret_cast<uint8_t*>(buffer), bufferPosition);
+    if (lastMode != MODE_WRITING)
+    {
+        if (!Save())
+            return nullptr;
+    }
+    outLen = bufferPosition + 64;
+    char* buffer = new char[outLen];
+    compress(reinterpret_cast<uint8_t*>(buffer), &outLen, reinterpret_cast<uint8_t*>(buffer), bufferPosition);
     return buffer;
 
 }
 
-char* Buffer::GetCompressedBufferAsGzip(uLongf& len)
+char* Buffer::GetCompressedBufferAsGzip(uLongf& outLen)
 {
-    len = bufferPosition + 64;
-    uint8_t* buffer = new uint8_t[len];
+    if (lastMode != MODE_WRITING)
+    {
+        Save();
+    }
+    outLen = bufferPosition + 64;
+    uint8_t* buffer = new uint8_t[outLen];
 
     z_stream stream;
     int err;
@@ -119,7 +159,7 @@ char* Buffer::GetCompressedBufferAsGzip(uLongf& len)
     stream.next_in = reinterpret_cast<uint8_t*>(buffer);
     stream.avail_in = bufferPosition;
     stream.next_out = buffer;
-    stream.avail_out = (uInt)len;
+    stream.avail_out = (uInt)outLen;
     stream.zalloc = (alloc_func)0;
     stream.zfree = (free_func)0;
     stream.opaque = (voidpf)0;
@@ -138,7 +178,7 @@ char* Buffer::GetCompressedBufferAsGzip(uLongf& len)
         delete[] buffer;
         return nullptr;
     }
-    len = stream.total_out;
+    outLen = stream.total_out;
 
     err = deflateEnd(&stream);
 
@@ -147,6 +187,7 @@ char* Buffer::GetCompressedBufferAsGzip(uLongf& len)
 
 void Buffer::readDataToBuffer(char* data, int size) throw (NbtException)
 {
+    assert(mode == MODE_READING);
     // Read data from buffer
     int avaible = (bufferSize - bufferPosition);
     if (avaible < size)
@@ -161,11 +202,13 @@ void Buffer::readDataToBuffer(char* data, int size) throw (NbtException)
 
 void Buffer::readBuffer() throw (NbtException)
 {
+    assert(mode == MODE_READING);
     throw NbtException("readBuffer: Not enough data");
 }
 
 char Buffer::readByte() throw (NbtException)
 {
+    assert(mode == MODE_READING);
     if (1 + bufferPosition > bufferSize)
         throw NbtException("1 + bufferPosition > bufferSize");
 
@@ -173,6 +216,7 @@ char Buffer::readByte() throw (NbtException)
 }
 short Buffer::readShort() throw (NbtException)
 {
+    assert(mode == MODE_READING);
     if (2 + bufferPosition > bufferSize)
         throw NbtException("2 + bufferPosition > bufferSize");
 
@@ -186,6 +230,7 @@ short Buffer::readShort() throw (NbtException)
 
 int Buffer::readInt() throw (NbtException)
 {
+    assert(mode == MODE_READING);
     if (4 + bufferPosition > bufferSize)
         throw NbtException("4 + bufferPosition > bufferSize");
 
@@ -199,6 +244,7 @@ int Buffer::readInt() throw (NbtException)
 
 long long Buffer::readLong() throw (NbtException)
 {
+    assert(mode == MODE_READING);
     if (8 + bufferPosition > bufferSize)
         throw NbtException("8 + bufferPosition > bufferSize");
 
@@ -213,6 +259,7 @@ long long Buffer::readLong() throw (NbtException)
 
 double Buffer::readDouble() throw (NbtException)
 {
+    assert(mode == MODE_READING);
     LongToDouble dbl;
     dbl.i = readLong();
     return dbl.f;
@@ -220,6 +267,7 @@ double Buffer::readDouble() throw (NbtException)
 
 float Buffer::readFloat() throw (NbtException)
 {
+    assert(mode == MODE_READING);
     IntToFloat dbl;
     dbl.i = readInt();
     return dbl.f;
@@ -227,6 +275,7 @@ float Buffer::readFloat() throw (NbtException)
 
 void Buffer::readString(std::string& string) throw (NbtException)
 {
+    assert(mode == MODE_READING);
     int size = readShort();
 
     string.reserve(size);
@@ -254,6 +303,7 @@ void Buffer::readString(std::string& string) throw (NbtException)
 
 void Buffer::writeByte(char value) throw (NbtException)
 {
+    assert(mode == MODE_WRITING);
     if (bufferPosition + 1 >= bufferSize)
     {
         writeNoEnoughSpace();
@@ -263,6 +313,7 @@ void Buffer::writeByte(char value) throw (NbtException)
 
 void Buffer::writeShort(short value) throw (NbtException)
 {
+    assert(mode == MODE_WRITING);
     if (bufferPosition + 2 >= bufferSize)
     {
         writeNoEnoughSpace();
@@ -275,6 +326,7 @@ void Buffer::writeShort(short value) throw (NbtException)
 
 void Buffer::writeInt(int value) throw (NbtException)
 {
+    assert(mode == MODE_WRITING);
     if (bufferPosition + 4 >= bufferSize)
     {
         writeNoEnoughSpace();
@@ -287,6 +339,7 @@ void Buffer::writeInt(int value) throw (NbtException)
 
 void Buffer::writeLong(long long value) throw (NbtException)
 {
+    assert(mode == MODE_WRITING);
     if (bufferPosition + 8 >= bufferSize)
     {
         writeNoEnoughSpace();
@@ -299,6 +352,7 @@ void Buffer::writeLong(long long value) throw (NbtException)
 
 void Buffer::writeFloat(float value) throw (NbtException)
 {
+    assert(mode == MODE_WRITING);
     IntToFloat itf;
     itf.f = value;
     writeInt(itf.i);
@@ -306,6 +360,7 @@ void Buffer::writeFloat(float value) throw (NbtException)
 
 void Buffer::writeDouble(double value) throw (NbtException)
 {
+    assert(mode == MODE_WRITING);
     LongToDouble dbl;
     dbl.f = value;
     writeLong(dbl.i);
@@ -313,6 +368,7 @@ void Buffer::writeDouble(double value) throw (NbtException)
 
 void Buffer::writeString(const std::string& string) throw (NbtException)
 {
+    assert(mode == MODE_WRITING);
     writeShort(string.size());
     int stringSize =  string.size();
     if (bufferPosition + stringSize >= bufferSize)
@@ -332,6 +388,7 @@ void Buffer::writeString(const std::string& string) throw (NbtException)
 
 void Buffer::writeBuffer(const char* data, size_t size) throw (NbtException)
 {
+    assert(mode == MODE_WRITING);
     if (size > 0)
     {
         while (bufferSize - bufferPosition < long(size))
@@ -346,6 +403,7 @@ void Buffer::writeBuffer(const char* data, size_t size) throw (NbtException)
 
 void Buffer::writeNoEnoughSpace()
 {
+    assert(mode == MODE_WRITING);
     allocateMoreMemory();
     buffer = reinterpret_cast<char*>(preallocatedBufferSize);
     bufferSize = preallocatedBufferSize;

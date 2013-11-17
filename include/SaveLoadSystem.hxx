@@ -3,6 +3,17 @@
 #include <cstring>
 
 #include "TagEnd.h"
+#include "TagByte.h"
+#include "TagShort.h"
+#include "TagInt.h"
+#include "TagLong.h"
+#include "TagFloat.h"
+#include "TagDouble.h"
+#include "TagByteArray.h"
+#include "TagString.h"
+#include "TagList.h"
+#include "TagCompound.h"
+#include "TagIntArray.h"
 
 namespace NBT
 {

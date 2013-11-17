@@ -2,8 +2,17 @@
 
 #include <cassert>
 
-#include "Tag.h"
-#include "TagEnd.h"
+#include "TagByte.h"
+#include "TagShort.h"
+#include "TagInt.h"
+#include "TagLong.h"
+#include "TagFloat.h"
+#include "TagDouble.h"
+#include "TagByteArray.h"
+#include "TagString.h"
+#include "TagList.h"
+#include "TagCompound.h"
+#include "TagIntArray.h"
 
 namespace NBT
 {
@@ -14,11 +23,22 @@ SaveLoadSystem::SaveLoadSystem()
 
 }
 
+SaveLoadSystem::SaveLoadSystem(Tag* root)
+    : root(root)
+{
+}
+
 SaveLoadSystem::~SaveLoadSystem()
 {
     delete root;
 }
 
+std::string SaveLoadSystem::GetLastErrorMessage()
+{
+    std::string lastErrorMessage;
+    std::swap(errorMessage, lastErrorMessage);
+    return lastErrorMessage;
+}
 
 Tag* SaveLoadSystem::readTag() throw (NbtException)
 {
@@ -220,6 +240,7 @@ void SaveLoadSystem::writeTag(TagCompound* tag) throw (NbtException)
     }
     writeByte(TagType::TAG_END);
 }
+
 
 void SaveLoadSystem::writeTag(TagIntArray* tag) throw (NbtException)
 {

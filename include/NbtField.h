@@ -2,6 +2,7 @@
 #define NBTFIELD_H_
 
 #include "File.h"
+#include "Buffer.h"
 #include "Tag.h"
 #include "TagEnd.h"
 #include "TagByte.h"

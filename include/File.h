@@ -8,10 +8,25 @@
 namespace NBT
 {
 class Tag;
+/**
+ * This class manage nbt data as compressed file format, like for player data,
+ * world data, generally all *.dat.
+ * This does not handle region file, (*.mca)
+ */
 class File : public SaveLoadSystem
 {
 public:
+    /**
+     * Initialize with name of file to read or write
+     * @param filename path to file to read or write
+     */
     File(const std::string& filename);
+
+    /**
+     * Destructor, if root tag is not null, then it will be deleted
+     * if you need to keep root tag, use TakeTag instead GetTag and
+     * don't forget to free it when you no more need it.
+     */
     virtual ~File();
 
     /**

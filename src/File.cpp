@@ -33,6 +33,8 @@ bool File::Load()
     mode = MODE_READING;
     if (file == nullptr)
     {
+        int errnum;
+        errorMessage = gzerror(file, &errnum);
         return false;
     }
     try
@@ -42,6 +44,7 @@ bool File::Load()
     catch (NbtException &e)
     {
         close();
+        errorMessage = e.what();
         return false;
     }
     close();
@@ -51,7 +54,7 @@ bool File::Load()
 bool File::Save()
 {
     assert(file == nullptr);
-    assert(root != nullptr);
+    assert(GetRoot() != nullptr);
 
     mode = MODE_WRITING;
     if (file != nullptr)
@@ -71,6 +74,7 @@ bool File::Save()
     }
     catch (NbtException &e)
     {
+        errorMessage = e.what();
         close();
         return false;
     }
@@ -117,8 +121,10 @@ void File::readBuffer() throw (NbtException)
     }
     else if (bufferSize < 0)
     {
-        //TODO special exception for i/o using errno
-        throw NbtException("Error while reading gzread");
+        int errnum;
+        errorMessage = gzerror(file, &errnum);
+
+        throw NbtException("Error while reading gzread: " + errorMessage);
     }
 }
 

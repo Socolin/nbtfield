@@ -33,8 +33,8 @@ bool File::Load()
     mode = MODE_READING;
     if (file == nullptr)
     {
-        int errnum;
-        errorMessage = gzerror(file, &errnum);
+        errorMessage = "Can't open file for reading: ";
+        errorMessage += filename;
         return false;
     }
     try
@@ -62,6 +62,13 @@ bool File::Save()
         close();
     }
     file = gzopen(filename.c_str(), "w");
+    if (file == nullptr)
+    {
+        errorMessage = "Can't open file for writing: ";
+        errorMessage += filename;
+        return false;
+    }
+
     gzsetparams(file, Z_DEFAULT_COMPRESSION ,Z_DEFAULT_STRATEGY);
 
     bufferPosition = 0;

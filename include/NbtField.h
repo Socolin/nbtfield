@@ -18,6 +18,4 @@
 #include "TagIntArray.h"
 #include "NbtVisitor.h"
 
-
-
 #endif /* NBTFIELD_H_ */

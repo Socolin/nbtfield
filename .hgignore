@@ -8,3 +8,4 @@ syntax:glob
 .project
 .settings
 *.dat
+testnbt

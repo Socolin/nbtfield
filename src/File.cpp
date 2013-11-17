@@ -300,7 +300,7 @@ void File::writeString(const std::string& string) throw (NbtException)
     else
     {
         memcpy(&buffer[bufferPosition], string.data(), stringSize);
-        bufferPosition += stringSize    ;
+        bufferPosition += stringSize;
     }
 }
 

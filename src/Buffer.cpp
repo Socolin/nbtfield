@@ -1,10 +1,16 @@
 #include "Buffer.h"
 
+#include <cassert>
+#include <zlib.h>
+
 namespace NBT
 {
 
+__thread u_int8_t* Buffer::preallocatedBuffer = nullptr;
+
 Buffer::Buffer(uint8_t* compressedBuffer, unsigned int compressedLength)
-    : compressedBuffer(compressedBuffer)
+    : mode(MODE_NONE)
+    , compressedBuffer(compressedBuffer)
     , compressedLength(compressedLength)
     , buffer(nullptr)
     , bufferSize(0)
@@ -16,45 +22,127 @@ Buffer::~Buffer()
 {
 }
 
+void Buffer::FreeMemory()
+{
+    delete preallocatedBuffer;
+    preallocatedBuffer = nullptr;
+    preallocatedBufferSize = 0;
+}
+
+void Buffer::allocateMoreMemory()
+{
+    preallocatedBufferSize *= 2;
+    preallocatedBuffer = static_cast<uint8_t*>(realloc(preallocatedBuffer, preallocatedBufferSize));
+}
+
 bool Buffer::Load()
 {
-    // TODO use thread_local
-    static __thread uint8_t* inflatedBuffer = new uint8_t[BASE_BUFFER_SIZE];
-    static __thread size_t inflatedBufferSize = BASE_BUFFER_SIZE;
-    size_t deflatedSize = inflatedBufferSize;
+    assert(mode == MODE_NONE);
+    mode = MODE_READING;
 
-    int result = uncompress(inflatedBuffer, &deflatedSize, compressedBuffer, compressedLength);
+    if (preallocatedBuffer == nullptr)
+    {
+        preallocatedBuffer = static_cast<uint8_t*>(malloc(PREALLOC_BUFFER_BASE_SIZE));
+        preallocatedBufferSize = PREALLOC_BUFFER_BASE_SIZE;
+    }
+    size_t deflatedSize = preallocatedBufferSize;
+
+    int result = uncompress(preallocatedBuffer, &deflatedSize, compressedBuffer, compressedLength);
     while (result == Z_BUF_ERROR)
     {
-        inflatedBufferSize *= 2;
-        delete[] inflatedBuffer;
-        inflatedBuffer = new uint8_t[inflatedBufferSize];
-        deflatedSize = inflatedBufferSize;
-
-        result = uncompress(inflatedBuffer, &deflatedSize, compressedBuffer, compressedLength);
+        allocateMoreMemory();
+        deflatedSize = preallocatedBufferSize;
+        result = uncompress(preallocatedBuffer, &deflatedSize, compressedBuffer, compressedLength);
     }
+
     if (result != Z_STREAM_END && result!= Z_OK)
     {
+        mode = MODE_NONE;
         return false;
     }
 
-    buffer = reinterpret_cast<char*>(inflatedBuffer);
+    buffer = reinterpret_cast<char*>(preallocatedBufferSize);
     bufferSize = deflatedSize;
+
     try
     {
         readNbtData();
     }
     catch (NbtException &e)
     {
+        mode = MODE_NONE;
         return false;
     }
+
+    mode = MODE_NONE;
     return true;
 }
 
 bool Buffer::Save()
 {
-    // TODO
+    assert(mode == MODE_NONE);
+    mode = MODE_WRITING;
+
+    if (preallocatedBuffer == nullptr)
+    {
+        preallocatedBuffer = static_cast<uint8_t*>(malloc(PREALLOC_BUFFER_BASE_SIZE));
+        preallocatedBufferSize = PREALLOC_BUFFER_BASE_SIZE;
+    }
+
+    buffer = reinterpret_cast<char*>(preallocatedBufferSize);
+    bufferSize = preallocatedBufferSize;
+
+    writeNbtData();
+
+    mode = MODE_NONE;
     return false;
+}
+
+
+char* Buffer::GetCompressedBuffer(uLongf& len)
+{
+    len = bufferPosition + 64;
+    char* buffer = new char[len];
+    compress(reinterpret_cast<uint8_t*>(buffer), &len, reinterpret_cast<uint8_t*>(buffer), bufferPosition);
+    return buffer;
+
+}
+
+char* Buffer::GetCompressedBufferAsGzip(uLongf& len)
+{
+    len = bufferPosition + 64;
+    uint8_t* buffer = new uint8_t[len];
+
+    z_stream stream;
+    int err;
+
+    stream.next_in = reinterpret_cast<uint8_t*>(buffer);
+    stream.avail_in = bufferPosition;
+    stream.next_out = buffer;
+    stream.avail_out = (uInt)len;
+    stream.zalloc = (alloc_func)0;
+    stream.zfree = (free_func)0;
+    stream.opaque = (voidpf)0;
+
+    err = deflateInit2(&stream, Z_DEFAULT_COMPRESSION, Z_DEFLATED, MAX_WBITS + 16, 8, Z_DEFAULT_STRATEGY);
+    if (err != Z_OK)
+    {
+        delete[] buffer;
+        return nullptr;
+    }
+
+    err = deflate(&stream, Z_FINISH);
+    if (err != Z_STREAM_END)
+    {
+        deflateEnd(&stream);
+        delete[] buffer;
+        return nullptr;
+    }
+    len = stream.total_out;
+
+    err = deflateEnd(&stream);
+
+    return (char*)buffer;
 }
 
 void Buffer::readDataToBuffer(char* data, int size) throw (NbtException)
@@ -68,7 +156,6 @@ void Buffer::readDataToBuffer(char* data, int size) throw (NbtException)
 
     memmove(data, buffer + bufferPosition, size);
     bufferPosition += size;
-
 }
 
 
@@ -167,34 +254,101 @@ void Buffer::readString(std::string& string) throw (NbtException)
 
 void Buffer::writeByte(char value) throw (NbtException)
 {
+    if (bufferPosition + 1 >= bufferSize)
+    {
+        writeNoEnoughSpace();
+    }
+    buffer[bufferPosition++] = value;
 }
 
 void Buffer::writeShort(short value) throw (NbtException)
 {
+    if (bufferPosition + 2 >= bufferSize)
+    {
+        writeNoEnoughSpace();
+    }
+
+    short writeValue = htobe16(value);
+    *((short*) (&buffer[bufferPosition])) = writeValue;
+    bufferPosition += 2;
 }
 
 void Buffer::writeInt(int value) throw (NbtException)
 {
+    if (bufferPosition + 4 >= bufferSize)
+    {
+        writeNoEnoughSpace();
+    }
+
+    int writeValue = htobe32(value);
+    *((int*) (&buffer[bufferPosition])) = writeValue;
+    bufferPosition += 4;
 }
 
 void Buffer::writeLong(long long value) throw (NbtException)
 {
+    if (bufferPosition + 8 >= bufferSize)
+    {
+        writeNoEnoughSpace();
+    }
+
+    long long writeValue = htobe64(value);
+    *((long long*) (&buffer[bufferPosition])) = writeValue;
+    bufferPosition += 8;
 }
 
 void Buffer::writeFloat(float value) throw (NbtException)
 {
+    IntToFloat itf;
+    itf.f = value;
+    writeInt(itf.i);
 }
 
 void Buffer::writeDouble(double value) throw (NbtException)
 {
+    LongToDouble dbl;
+    dbl.f = value;
+    writeLong(dbl.i);
 }
 
 void Buffer::writeString(const std::string& string) throw (NbtException)
 {
+    writeShort(string.size());
+    int stringSize =  string.size();
+    if (bufferPosition + stringSize >= bufferSize)
+    {
+        writeNoEnoughSpace();
+    }
+    if (bufferPosition + stringSize >= bufferSize)
+    {
+        writeBuffer(string.data(), stringSize);
+    }
+    else
+    {
+        memcpy(&buffer[bufferPosition], string.data(), stringSize);
+        bufferPosition += stringSize;
+    }
 }
 
 void Buffer::writeBuffer(const char* data, size_t size) throw (NbtException)
 {
+    if (size > 0)
+    {
+        while (bufferSize - bufferPosition < long(size))
+        {
+            writeNoEnoughSpace();
+        }
+        memcpy(buffer + bufferPosition, data, size);
+        bufferPosition += size;
+    }
+}
+
+
+void Buffer::writeNoEnoughSpace()
+{
+    allocateMoreMemory();
+    buffer = reinterpret_cast<char*>(preallocatedBufferSize);
+    bufferSize = preallocatedBufferSize;
 }
 
 } /* namespace NBT */

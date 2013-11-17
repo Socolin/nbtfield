@@ -2,8 +2,9 @@
 #define BUFFER_H_
 
 #include "SaveLoadSystem.h"
+#include "zlib.h"
 
-#define BASE_BUFFER_SIZE 32768
+#define PREALLOC_BUFFER_BASE_SIZE 32768
 
 namespace NBT
 {
@@ -23,6 +24,12 @@ public:
      * Write into buffer the tags
      */
     bool Save() override;
+
+    char* GetCompressedBuffer(uLongf& len);
+    char* GetCompressedBufferAsGzip(uLongf& len);
+
+public:
+    static void FreeMemory();
 
 private:
     void readBuffer() throw (NbtException) override;
@@ -44,12 +51,28 @@ private:
     void writeDouble(double value) throw (NbtException) override;
     void writeString(const std::string& string) throw (NbtException) override;
     void writeBuffer(const char* data, size_t size) throw (NbtException) override;
+
+    void writeNoEnoughSpace();
 private:
+    enum eMode
+    {
+        MODE_NONE,
+        MODE_WRITING,
+        MODE_READING,
+    };
+private:
+    eMode mode;
     uint8_t *compressedBuffer;
     unsigned int compressedLength;
     char* buffer;
     int bufferSize;
     int bufferPosition;
+private:
+    // TODO use thread_local
+    static __thread u_int8_t* preallocatedBuffer;
+    static __thread size_t preallocatedBufferSize;
+
+    static void allocateMoreMemory();
 };
 
 } /* namespace NBT */

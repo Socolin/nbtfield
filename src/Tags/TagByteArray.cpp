@@ -2,7 +2,7 @@
 
 #include <cstring>
 
-#include "NbtVisitor.h"
+#include "NBTVisitor.h"
 
 namespace NBT
 {
@@ -48,7 +48,7 @@ Tag* TagByteArray::Clone()
     return tag;
 }
 
-void TagByteArray::Accept(NbtVisitor& v)
+void TagByteArray::Accept(NBTVisitor& v)
 {
     v.Visit(this);
 }

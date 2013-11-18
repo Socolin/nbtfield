@@ -1,6 +1,6 @@
 #include "TagFloat.h"
 
-#include "NbtVisitor.h"
+#include "NBTVisitor.h"
 
 namespace NBT
 {
@@ -32,7 +32,7 @@ Tag* TagFloat::Clone()
     return tag;
 }
 
-void TagFloat::Accept(NbtVisitor& v)
+void TagFloat::Accept(NBTVisitor& v)
 {
     v.Visit(this);
 }

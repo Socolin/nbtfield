@@ -16,6 +16,7 @@
 #include "TagList.h"
 #include "TagCompound.h"
 #include "TagIntArray.h"
-#include "NbtVisitor.h"
+#include "NBTVisitor.h"
+#include "NBTException.h"
 
 #endif /* NBTFIELD_H_ */

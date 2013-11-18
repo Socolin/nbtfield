@@ -1,6 +1,6 @@
 #include "TagDouble.h"
 
-#include "NbtVisitor.h"
+#include "NBTVisitor.h"
 
 namespace NBT
 {
@@ -31,7 +31,7 @@ Tag* TagDouble::Clone()
     return tag;
 }
 
-void TagDouble::Accept(NbtVisitor& v)
+void TagDouble::Accept(NBTVisitor& v)
 {
     v.Visit(this);
 }

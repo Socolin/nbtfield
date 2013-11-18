@@ -1,6 +1,6 @@
 #include "TagEnd.h"
 
-#include "NbtVisitor.h"
+#include "NBTVisitor.h"
 
 namespace NBT
 {
@@ -25,7 +25,7 @@ Tag* TagEnd::Clone()
     return tag;
 }
 
-void TagEnd::Accept(NbtVisitor& v)
+void TagEnd::Accept(NBTVisitor& v)
 {
     v.Visit(this);
 }

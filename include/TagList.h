@@ -5,7 +5,7 @@
 
 #include <vector>
 
-#include "NbtException.h"
+#include "NBTException.h"
 
 namespace NBT
 {
@@ -26,7 +26,7 @@ public:
      * Add a tag to list
      * @param tag tag to add
      */
-    void AddTag(Tag* tag) throw (NbtException);
+    void AddTag(Tag* tag) throw (NBTException);
 
     /**
      * Get list of tag, can't edit the list from here, just for read
@@ -57,7 +57,7 @@ public:
      * Accept a visitor, see design patern Visitor
      * @param v
      */
-    virtual void Accept(NbtVisitor &v) override;
+    virtual void Accept(NBTVisitor &v) override;
 
 private:
     TagType::eTagType listType;

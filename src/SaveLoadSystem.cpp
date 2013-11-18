@@ -40,7 +40,7 @@ std::string SaveLoadSystem::GetLastErrorMessage()
     return lastErrorMessage;
 }
 
-Tag* SaveLoadSystem::readTag() throw (NbtException)
+Tag* SaveLoadSystem::readTag() throw (NBTException)
 {
     char type = readByte();
     Tag* currentTag = nullptr;
@@ -54,13 +54,13 @@ Tag* SaveLoadSystem::readTag() throw (NbtException)
     return currentTag;
 }
 
-void SaveLoadSystem::readNbtData() throw (NbtException)
+void SaveLoadSystem::readNBTData() throw (NBTException)
 {
     assert(root == nullptr);
     root = readTag();
 }
 
-void SaveLoadSystem::writeNbtData() throw (NbtException)
+void SaveLoadSystem::writeNBTData() throw (NBTException)
 {
     assert(root != nullptr);
     writeTag(root);
@@ -90,37 +90,37 @@ void SaveLoadSystem::ClearRoot()
     root = nullptr;
 }
 
-Tag* SaveLoadSystem::readTagByte() throw (NbtException)
+Tag* SaveLoadSystem::readTagByte() throw (NBTException)
 {
     char value = readByte();
     return new TagByte(value);
 }
-Tag* SaveLoadSystem::readTagShort() throw (NbtException)
+Tag* SaveLoadSystem::readTagShort() throw (NBTException)
 {
     short value = readShort();
     return new TagShort(value);
 }
-Tag* SaveLoadSystem::readTagInt() throw (NbtException)
+Tag* SaveLoadSystem::readTagInt() throw (NBTException)
 {
     int value = readInt();
     return new TagInt(value);
 }
-Tag* SaveLoadSystem::readTagLong() throw (NbtException)
+Tag* SaveLoadSystem::readTagLong() throw (NBTException)
 {
     long long value = readLong();
     return new TagLong(value);
 }
-Tag* SaveLoadSystem::readTagFloat() throw (NbtException)
+Tag* SaveLoadSystem::readTagFloat() throw (NBTException)
 {
     float value = readFloat();
     return new TagFloat(value);
 }
-Tag* SaveLoadSystem::readTagDouble() throw (NbtException)
+Tag* SaveLoadSystem::readTagDouble() throw (NBTException)
 {
     double value = readDouble();
     return new TagDouble(value);
 }
-Tag* SaveLoadSystem::readTagByteArray() throw (NbtException)
+Tag* SaveLoadSystem::readTagByteArray() throw (NBTException)
 {
     int size = readInt();
 
@@ -132,13 +132,13 @@ Tag* SaveLoadSystem::readTagByteArray() throw (NbtException)
     return tagByteArray;
 }
 
-Tag* SaveLoadSystem::readTagString() throw (NbtException)
+Tag* SaveLoadSystem::readTagString() throw (NBTException)
 {
     std::string value;
     readString(value);
     return new TagString(value);
 }
-Tag* SaveLoadSystem::readTagList() throw (NbtException)
+Tag* SaveLoadSystem::readTagList() throw (NBTException)
 {
     char type = readByte();
     int len = readInt();
@@ -153,7 +153,7 @@ Tag* SaveLoadSystem::readTagList() throw (NbtException)
 
     return tag;
 }
-Tag* SaveLoadSystem::readTagCompound() throw (NbtException)
+Tag* SaveLoadSystem::readTagCompound() throw (NBTException)
 {
     TagCompound* tag = new TagCompound();
     Tag* t = readTag();
@@ -168,7 +168,7 @@ Tag* SaveLoadSystem::readTagCompound() throw (NbtException)
     return tag;
 }
 
-Tag* SaveLoadSystem::readTagIntArray() throw (NbtException)
+Tag* SaveLoadSystem::readTagIntArray() throw (NBTException)
 {
     int size = readInt();
 
@@ -181,52 +181,52 @@ Tag* SaveLoadSystem::readTagIntArray() throw (NbtException)
     return tagIntArray;
 }
 
-void SaveLoadSystem::writeTag(TagEnd* /*tag*/) throw (NbtException)
+void SaveLoadSystem::writeTag(TagEnd* /*tag*/) throw (NBTException)
 {
 }
 
-void SaveLoadSystem::writeTag(TagByte* tag) throw (NbtException)
+void SaveLoadSystem::writeTag(TagByte* tag) throw (NBTException)
 {
     writeByte(tag->GetValue());
 }
 
-void SaveLoadSystem::writeTag(TagShort* tag) throw (NbtException)
+void SaveLoadSystem::writeTag(TagShort* tag) throw (NBTException)
 {
     writeShort(tag->GetValue());
 }
 
-void SaveLoadSystem::writeTag(TagInt* tag) throw (NbtException)
+void SaveLoadSystem::writeTag(TagInt* tag) throw (NBTException)
 {
     writeInt(tag->GetValue());
 }
 
-void SaveLoadSystem::writeTag(TagLong* tag) throw (NbtException)
+void SaveLoadSystem::writeTag(TagLong* tag) throw (NBTException)
 {
     writeLong(tag->GetValue());
 }
 
-void SaveLoadSystem::writeTag(TagFloat* tag) throw (NbtException)
+void SaveLoadSystem::writeTag(TagFloat* tag) throw (NBTException)
 {
     writeFloat(tag->GetValue());
 }
 
-void SaveLoadSystem::writeTag(TagDouble* tag) throw (NbtException)
+void SaveLoadSystem::writeTag(TagDouble* tag) throw (NBTException)
 {
     writeDouble(tag->GetValue());
 }
 
-void SaveLoadSystem::writeTag(TagByteArray* tag) throw (NbtException)
+void SaveLoadSystem::writeTag(TagByteArray* tag) throw (NBTException)
 {
     writeInt(tag->GetSize());
     writeBuffer(tag->GetData(), tag->GetSize());
 }
 
-void SaveLoadSystem::writeTag(TagString* tag) throw (NbtException)
+void SaveLoadSystem::writeTag(TagString* tag) throw (NBTException)
 {
     writeString(tag->GetValue());
 }
 
-void SaveLoadSystem::writeTag(TagList* tag) throw (NbtException)
+void SaveLoadSystem::writeTag(TagList* tag) throw (NBTException)
 {
     writeByte(tag->GetListType());
     writeInt(tag->GetTagList().size());
@@ -236,7 +236,7 @@ void SaveLoadSystem::writeTag(TagList* tag) throw (NbtException)
     }
 }
 
-void SaveLoadSystem::writeTag(TagCompound* tag) throw (NbtException)
+void SaveLoadSystem::writeTag(TagCompound* tag) throw (NBTException)
 {
     auto tagList = tag->GetTags();
     for (auto tagItr : tagList)
@@ -247,7 +247,7 @@ void SaveLoadSystem::writeTag(TagCompound* tag) throw (NbtException)
 }
 
 
-void SaveLoadSystem::writeTag(TagIntArray* tag) throw (NbtException)
+void SaveLoadSystem::writeTag(TagIntArray* tag) throw (NBTException)
 {
     int size = tag->GetSize();
     writeInt(size);

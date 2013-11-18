@@ -36,7 +36,7 @@ public:
      * Accept a visitor, see design patern Visitor
      * @param v
      */
-    virtual void Accept(NbtVisitor &v) override;
+    virtual void Accept(NBTVisitor &v) override;
 
 private:
     std::string value;

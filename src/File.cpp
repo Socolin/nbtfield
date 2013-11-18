@@ -50,9 +50,9 @@ bool File::Load()
     }
     try
     {
-        readNbtData();
+        readNBTData();
     }
-    catch (NbtException &e)
+    catch (NBTException &e)
     {
         close();
         errorMessage = e.what();
@@ -87,10 +87,10 @@ bool File::Save()
 
     try
     {
-        writeNbtData();
+        writeNBTData();
         writeFlush();
     }
-    catch (NbtException &e)
+    catch (NBTException &e)
     {
         errorMessage = e.what();
         close();
@@ -116,7 +116,7 @@ void File::close()
     mode = MODE_NONE;
 }
 
-void File::readDataToBuffer(char* data, int size) throw (NbtException)
+void File::readDataToBuffer(char* data, int size) throw (NBTException)
 {
     // Read data from buffer
     int avaible = (bufferSize - bufferPosition);
@@ -132,7 +132,7 @@ void File::readDataToBuffer(char* data, int size) throw (NbtException)
 }
 
 
-void File::readBuffer() throw (NbtException)
+void File::readBuffer() throw (NBTException)
 {
     memmove(buffer, buffer + bufferPosition, bufferSize - bufferPosition);
     bufferPosition = bufferSize - bufferPosition;
@@ -140,35 +140,35 @@ void File::readBuffer() throw (NbtException)
 
     if (bufferSize == Z_OK)
     {
-        throw NbtException("End of file reached");
+        throw NBTException("End of file reached");
     }
     else if (bufferSize < 0)
     {
         int errnum;
         errorMessage = gzerror(file, &errnum);
 
-        throw NbtException("Error while reading gzread: " + errorMessage);
+        throw NBTException("Error while reading gzread: " + errorMessage);
     }
 }
 
-char File::readByte() throw (NbtException)
+char File::readByte() throw (NBTException)
 {
     if (1 + bufferPosition > bufferSize)
     {
         readBuffer();
         if (1 + bufferPosition > bufferSize)
-            throw NbtException("1 + bufferPosition > bufferSize");
+            throw NBTException("1 + bufferPosition > bufferSize");
     }
 
     return buffer[bufferPosition++];
 }
-short File::readShort() throw (NbtException)
+short File::readShort() throw (NBTException)
 {
     if (2 + bufferPosition > bufferSize)
     {
         readBuffer();
         if (2 + bufferPosition > bufferSize)
-            throw NbtException("2 + bufferPosition > bufferSize");
+            throw NBTException("2 + bufferPosition > bufferSize");
     }
 
     short* resultPos = (short*)(buffer + bufferPosition);
@@ -177,13 +177,13 @@ short File::readShort() throw (NbtException)
     return be16toh(*resultPos);
 }
 
-int File::readInt() throw (NbtException)
+int File::readInt() throw (NBTException)
 {
     if (4 + bufferPosition > bufferSize)
     {
         readBuffer();
         if (4 + bufferPosition > bufferSize)
-            throw NbtException("4 + bufferPosition > bufferSize");
+            throw NBTException("4 + bufferPosition > bufferSize");
     }
 
     int* resultPos = (int*)(buffer + bufferPosition);
@@ -192,13 +192,13 @@ int File::readInt() throw (NbtException)
     return be32toh(*resultPos);
 }
 
-long long File::readLong() throw (NbtException)
+long long File::readLong() throw (NBTException)
 {
     if (8 + bufferPosition > bufferSize)
     {
         readBuffer();
         if (8 + bufferPosition > bufferSize)
-            throw NbtException("8 + bufferPosition > bufferSize");
+            throw NBTException("8 + bufferPosition > bufferSize");
     }
 
     long long* resultPos = (long long*)(buffer + bufferPosition);
@@ -208,21 +208,21 @@ long long File::readLong() throw (NbtException)
 }
 
 
-double File::readDouble() throw (NbtException)
+double File::readDouble() throw (NBTException)
 {
     LongToDouble dbl;
     dbl.i = readLong();
     return dbl.f;
 }
 
-float File::readFloat() throw (NbtException)
+float File::readFloat() throw (NBTException)
 {
     IntToFloat dbl;
     dbl.i = readInt();
     return dbl.f;
 }
 
-void File::readString(std::string& string) throw (NbtException)
+void File::readString(std::string& string) throw (NBTException)
 {
     int size = readShort();
 
@@ -249,7 +249,7 @@ void File::readString(std::string& string) throw (NbtException)
 
 }
 
-void File::writeByte(char value) throw (NbtException)
+void File::writeByte(char value) throw (NBTException)
 {
     if (bufferPosition + 1 >= bufferSize)
     {
@@ -258,7 +258,7 @@ void File::writeByte(char value) throw (NbtException)
     buffer[bufferPosition++] = value;
 }
 
-void File::writeShort(short value) throw (NbtException)
+void File::writeShort(short value) throw (NBTException)
 {
     if (bufferPosition + 2 >= bufferSize)
     {
@@ -270,7 +270,7 @@ void File::writeShort(short value) throw (NbtException)
     bufferPosition += 2;
 }
 
-void File::writeInt(int value) throw (NbtException)
+void File::writeInt(int value) throw (NBTException)
 {
     if (bufferPosition + 4 >= bufferSize)
     {
@@ -282,7 +282,7 @@ void File::writeInt(int value) throw (NbtException)
     bufferPosition += 4;
 }
 
-void File::writeLong(long long value) throw (NbtException)
+void File::writeLong(long long value) throw (NBTException)
 {
     if (bufferPosition + 8 >= bufferSize)
     {
@@ -294,21 +294,21 @@ void File::writeLong(long long value) throw (NbtException)
     bufferPosition += 8;
 }
 
-void File::writeFloat(float value) throw (NbtException)
+void File::writeFloat(float value) throw (NBTException)
 {
     IntToFloat itf;
     itf.f = value;
     writeInt(itf.i);
 }
 
-void File::writeDouble(double value) throw (NbtException)
+void File::writeDouble(double value) throw (NBTException)
 {
     LongToDouble dbl;
     dbl.f = value;
     writeLong(dbl.i);
 }
 
-void File::writeString(const std::string& string) throw (NbtException)
+void File::writeString(const std::string& string) throw (NBTException)
 {
     writeShort(string.size());
     int stringSize =  string.size();
@@ -327,7 +327,7 @@ void File::writeString(const std::string& string) throw (NbtException)
     }
 }
 
-void File::writeBuffer(const char* data, size_t size) throw (NbtException)
+void File::writeBuffer(const char* data, size_t size) throw (NBTException)
 {
     if (size > 0)
     {
@@ -335,12 +335,12 @@ void File::writeBuffer(const char* data, size_t size) throw (NbtException)
         size_t written = gzwrite(file, data, size);
         if (written != size)
         {
-            throw NbtException("writeBuffer: written != size");
+            throw NBTException("writeBuffer: written != size");
         }
     }
 }
 
-void File::writeFlush() throw (NbtException)
+void File::writeFlush() throw (NBTException)
 {
     if (bufferPosition > 0)
     {
@@ -348,7 +348,7 @@ void File::writeFlush() throw (NbtException)
 
         if (written != bufferPosition)
         {
-            throw NbtException("writeFlush: written != bufferPosition");
+            throw NBTException("writeFlush: written != bufferPosition");
         }
         bufferPosition = 0;
     }

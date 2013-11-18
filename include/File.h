@@ -53,32 +53,32 @@ public:
     const std::string& GetFilename();
 
 protected:
-    void readBuffer() throw (NbtException) override;
-    void readDataToBuffer(char* data, int size) throw (NbtException) override;
+    void readBuffer() throw (NBTException) override;
+    void readDataToBuffer(char* data, int size) throw (NBTException) override;
 
-    char readByte() throw (NbtException) override;
-    short readShort() throw (NbtException) override;
-    int readInt() throw (NbtException) override;
-    long long readLong() throw (NbtException) override;
-    float readFloat() throw (NbtException) override;
-    double readDouble() throw (NbtException) override;
-    void readString(std::string& string) throw (NbtException) override;
+    char readByte() throw (NBTException) override;
+    short readShort() throw (NBTException) override;
+    int readInt() throw (NBTException) override;
+    long long readLong() throw (NBTException) override;
+    float readFloat() throw (NBTException) override;
+    double readDouble() throw (NBTException) override;
+    void readString(std::string& string) throw (NBTException) override;
 
-    void writeByte(char value) throw (NbtException) override;
-    void writeShort(short value) throw (NbtException) override;
-    void writeInt(int value) throw (NbtException) override;
-    void writeLong(long long value) throw (NbtException) override;
-    void writeFloat(float value) throw (NbtException) override;
-    void writeDouble(double value) throw (NbtException) override;
-    void writeString(const std::string& string) throw (NbtException) override;
-    void writeBuffer(const char* data, size_t size) throw (NbtException) override;
+    void writeByte(char value) throw (NBTException) override;
+    void writeShort(short value) throw (NBTException) override;
+    void writeInt(int value) throw (NBTException) override;
+    void writeLong(long long value) throw (NBTException) override;
+    void writeFloat(float value) throw (NBTException) override;
+    void writeDouble(double value) throw (NBTException) override;
+    void writeString(const std::string& string) throw (NBTException) override;
+    void writeBuffer(const char* data, size_t size) throw (NBTException) override;
 private:
     /**
      * Close the file
      */
     void close();
 
-    void writeFlush() throw (NbtException);
+    void writeFlush() throw (NBTException);
 private:
     enum eMode
     {

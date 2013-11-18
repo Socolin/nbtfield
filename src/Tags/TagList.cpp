@@ -1,6 +1,6 @@
 #include "TagList.h"
 
-#include "NbtVisitor.h"
+#include "NBTVisitor.h"
 
 namespace NBT
 {
@@ -23,7 +23,7 @@ TagType::eTagType TagList::GetType() const
     return TagType::TAG_LIST;
 }
 
-void TagList::AddTag(Tag* tag) throw (NbtException)
+void TagList::AddTag(Tag* tag) throw (NBTException)
 {
     if (tag->GetType() == listType)
     {
@@ -31,7 +31,7 @@ void TagList::AddTag(Tag* tag) throw (NbtException)
         listSize++;
     }
     else
-        throw NbtException("Invalid tag type");
+        throw NBTException("Invalid tag type");
 }
 
 const std::vector<Tag*>& TagList::GetTagList() const
@@ -66,7 +66,7 @@ Tag* TagList::Clone()
     return tag;
 }
 
-void TagList::Accept(NbtVisitor& v)
+void TagList::Accept(NBTVisitor& v)
 {
     v.Visit(this);
 }

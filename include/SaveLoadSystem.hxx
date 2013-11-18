@@ -18,7 +18,7 @@
 namespace NBT
 {
 
-inline Tag* SaveLoadSystem::readTagData(char type) throw (NbtException)
+inline Tag* SaveLoadSystem::readTagData(char type) throw (NBTException)
 {
     Tag* currentTag = nullptr;
     switch (type)
@@ -60,19 +60,19 @@ inline Tag* SaveLoadSystem::readTagData(char type) throw (NbtException)
         currentTag = readTagIntArray();
         break;
     default:
-        throw NbtException("unknow tag");
+        throw NBTException("unknow tag");
     }
     return currentTag;
 }
 
-inline void SaveLoadSystem::writeTag(Tag* tag) throw (NbtException)
+inline void SaveLoadSystem::writeTag(Tag* tag) throw (NBTException)
 {
     writeByte(tag->GetType());
     writeString(tag->GetName());
     writeTagData(tag);
 }
 
-inline void SaveLoadSystem::writeTagData(Tag* tag) throw (NbtException)
+inline void SaveLoadSystem::writeTagData(Tag* tag) throw (NBTException)
 {
     switch (tag->GetType())
     {
@@ -113,7 +113,7 @@ inline void SaveLoadSystem::writeTagData(Tag* tag) throw (NbtException)
         writeTag(dynamic_cast<TagIntArray*>(tag));
         break;
     default:
-        throw NbtException("unknow tag");
+        throw NBTException("unknow tag");
     }
 }
 

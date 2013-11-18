@@ -1,8 +1,9 @@
 CXX=clang++
-LDLIBS=-L ../ -lnbtfield_static -lz
+#LDLIBS=-L ../ -lnbtfield_static -lz
+LDLIBS=-lnbtfield_static -lz
 CXXFLAGS=-Wall -Wextra -std=c++11
 TARGET=testnbt
-CPPFLAGS=-I../include/
+#CPPFLAGS=-I../include/
 
 include ../Makefile.mk
 

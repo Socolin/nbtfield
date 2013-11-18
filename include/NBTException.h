@@ -6,11 +6,11 @@
 namespace NBT
 {
 
-class NbtException
+class NBTException
 {
 public:
-    NbtException(const std::string& message);
-    virtual ~NbtException();
+    NBTException(const std::string& message);
+    virtual ~NBTException();
 
     virtual const char* what() const throw ()
     {

@@ -1,6 +1,6 @@
 #include <iostream>
 
-#include <NbtField.h>
+#include <NBTField/NBTField.h>
 
 #include "NBTPrettyPrinter.h"
 

@@ -4,7 +4,7 @@
 #include <zlib.h>
 #include <string>
 
-#include "NbtException.h"
+#include "NBTException.h"
 
 #define BUFFER_SIZE 2048
 
@@ -88,60 +88,60 @@ public:
     std::string GetLastErrorMessage();
 
 protected:
-    void readNbtData() throw (NbtException);
-    void writeNbtData() throw (NbtException);
+    void readNBTData() throw (NBTException);
+    void writeNBTData() throw (NBTException);
 
 private:
-    Tag* readTag() throw (NbtException);
-    inline Tag* readTagData(char type) throw (NbtException);
+    Tag* readTag() throw (NBTException);
+    inline Tag* readTagData(char type) throw (NBTException);
 
-    virtual void readBuffer() throw (NbtException) = 0;
-    virtual void readDataToBuffer(char* data, int size) throw (NbtException) = 0;
+    virtual void readBuffer() throw (NBTException) = 0;
+    virtual void readDataToBuffer(char* data, int size) throw (NBTException) = 0;
 
-    virtual char readByte() throw (NbtException) = 0;
-    virtual short readShort() throw (NbtException) = 0;
-    virtual int readInt() throw (NbtException) = 0;
-    virtual long long readLong() throw (NbtException) = 0;
-    virtual float readFloat() throw (NbtException) = 0;
-    virtual double readDouble() throw (NbtException) = 0;
-    virtual void readString(std::string& string) throw (NbtException) = 0;
+    virtual char readByte() throw (NBTException) = 0;
+    virtual short readShort() throw (NBTException) = 0;
+    virtual int readInt() throw (NBTException) = 0;
+    virtual long long readLong() throw (NBTException) = 0;
+    virtual float readFloat() throw (NBTException) = 0;
+    virtual double readDouble() throw (NBTException) = 0;
+    virtual void readString(std::string& string) throw (NBTException) = 0;
 
-    Tag* readTagByte() throw (NbtException);
-    Tag* readTagShort() throw (NbtException);
-    Tag* readTagInt() throw (NbtException);
-    Tag* readTagLong() throw (NbtException);
-    Tag* readTagFloat() throw (NbtException);
-    Tag* readTagDouble() throw (NbtException);
-    Tag* readTagByteArray() throw (NbtException);
-    Tag* readTagString() throw (NbtException);
-    Tag* readTagList() throw (NbtException);
-    Tag* readTagCompound() throw (NbtException);
-    Tag* readTagIntArray() throw (NbtException);
+    Tag* readTagByte() throw (NBTException);
+    Tag* readTagShort() throw (NBTException);
+    Tag* readTagInt() throw (NBTException);
+    Tag* readTagLong() throw (NBTException);
+    Tag* readTagFloat() throw (NBTException);
+    Tag* readTagDouble() throw (NBTException);
+    Tag* readTagByteArray() throw (NBTException);
+    Tag* readTagString() throw (NBTException);
+    Tag* readTagList() throw (NBTException);
+    Tag* readTagCompound() throw (NBTException);
+    Tag* readTagIntArray() throw (NBTException);
 private:
-    inline void writeTag(Tag* tag) throw (NbtException);
-    inline void writeTagData(Tag* tag) throw (NbtException);
+    inline void writeTag(Tag* tag) throw (NBTException);
+    inline void writeTagData(Tag* tag) throw (NBTException);
 
-    virtual void writeByte(char value) throw (NbtException) = 0;
-    virtual void writeShort(short value) throw (NbtException) = 0;
-    virtual void writeInt(int value) throw (NbtException) = 0;
-    virtual void writeLong(long long value) throw (NbtException) = 0;
-    virtual void writeFloat(float value) throw (NbtException) = 0;
-    virtual void writeDouble(double value) throw (NbtException) = 0;
-    virtual void writeString(const std::string& string) throw (NbtException) = 0;
-    virtual void writeBuffer(const char* data, size_t size) throw (NbtException) = 0;
+    virtual void writeByte(char value) throw (NBTException) = 0;
+    virtual void writeShort(short value) throw (NBTException) = 0;
+    virtual void writeInt(int value) throw (NBTException) = 0;
+    virtual void writeLong(long long value) throw (NBTException) = 0;
+    virtual void writeFloat(float value) throw (NBTException) = 0;
+    virtual void writeDouble(double value) throw (NBTException) = 0;
+    virtual void writeString(const std::string& string) throw (NBTException) = 0;
+    virtual void writeBuffer(const char* data, size_t size) throw (NBTException) = 0;
 
-    void writeTag(TagEnd* tag) throw (NbtException);
-    void writeTag(TagByte* tag) throw (NbtException);
-    void writeTag(TagShort* tag) throw (NbtException);
-    void writeTag(TagInt* tag) throw (NbtException);
-    void writeTag(TagLong* tag) throw (NbtException);
-    void writeTag(TagFloat* tag) throw (NbtException);
-    void writeTag(TagDouble* tag) throw (NbtException);
-    void writeTag(TagByteArray* tag) throw (NbtException);
-    void writeTag(TagString* tag) throw (NbtException);
-    void writeTag(TagList* tag) throw (NbtException);
-    void writeTag(TagCompound* tag) throw (NbtException);
-    void writeTag(TagIntArray* tag) throw (NbtException);
+    void writeTag(TagEnd* tag) throw (NBTException);
+    void writeTag(TagByte* tag) throw (NBTException);
+    void writeTag(TagShort* tag) throw (NBTException);
+    void writeTag(TagInt* tag) throw (NBTException);
+    void writeTag(TagLong* tag) throw (NBTException);
+    void writeTag(TagFloat* tag) throw (NBTException);
+    void writeTag(TagDouble* tag) throw (NBTException);
+    void writeTag(TagByteArray* tag) throw (NBTException);
+    void writeTag(TagString* tag) throw (NBTException);
+    void writeTag(TagList* tag) throw (NBTException);
+    void writeTag(TagCompound* tag) throw (NBTException);
+    void writeTag(TagIntArray* tag) throw (NBTException);
 
 protected:
     typedef union

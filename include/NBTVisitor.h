@@ -21,11 +21,11 @@ class TagIntArray;
  * Interface that must implement all visitor to visit a nbt tag.
  * Cf: Design patern visitor
  */
-class NbtVisitor
+class NBTVisitor
 {
 public:
-    NbtVisitor();
-    virtual ~NbtVisitor();
+    NBTVisitor();
+    virtual ~NBTVisitor();
 
     virtual void Visit(TagEnd* t) = 0;
     virtual void Visit(TagByte* t) = 0;

@@ -83,9 +83,9 @@ bool Buffer::Load()
 
     try
     {
-        readNbtData();
+        readNBTData();
     }
-    catch (NbtException &e)
+    catch (NBTException &e)
     {
         errorMessage = std::string(e.what());
         mode = MODE_NONE;
@@ -116,9 +116,9 @@ bool Buffer::Save()
 
     try
     {
-        writeNbtData();
+        writeNBTData();
     }
-    catch (NbtException &e)
+    catch (NBTException &e)
     {
         mode = MODE_NONE;
         return false;
@@ -185,14 +185,14 @@ char* Buffer::GetCompressedBufferAsGzip(uLongf& outLen)
     return (char*)buffer;
 }
 
-void Buffer::readDataToBuffer(char* data, int size) throw (NbtException)
+void Buffer::readDataToBuffer(char* data, int size) throw (NBTException)
 {
     assert(mode == MODE_READING);
     // Read data from buffer
     int avaible = (bufferSize - bufferPosition);
     if (avaible < size)
     {
-        throw NbtException("avaible < size, not enough data");
+        throw NBTException("avaible < size, not enough data");
     }
 
     memmove(data, buffer + bufferPosition, size);
@@ -200,25 +200,25 @@ void Buffer::readDataToBuffer(char* data, int size) throw (NbtException)
 }
 
 
-void Buffer::readBuffer() throw (NbtException)
+void Buffer::readBuffer() throw (NBTException)
 {
     assert(mode == MODE_READING);
-    throw NbtException("readBuffer: Not enough data");
+    throw NBTException("readBuffer: Not enough data");
 }
 
-char Buffer::readByte() throw (NbtException)
+char Buffer::readByte() throw (NBTException)
 {
     assert(mode == MODE_READING);
     if (1 + bufferPosition > bufferSize)
-        throw NbtException("1 + bufferPosition > bufferSize");
+        throw NBTException("1 + bufferPosition > bufferSize");
 
     return buffer[bufferPosition++];
 }
-short Buffer::readShort() throw (NbtException)
+short Buffer::readShort() throw (NBTException)
 {
     assert(mode == MODE_READING);
     if (2 + bufferPosition > bufferSize)
-        throw NbtException("2 + bufferPosition > bufferSize");
+        throw NBTException("2 + bufferPosition > bufferSize");
 
     short result;
     result = *((short*) (&buffer[bufferPosition]));
@@ -228,11 +228,11 @@ short Buffer::readShort() throw (NbtException)
     return result;
 }
 
-int Buffer::readInt() throw (NbtException)
+int Buffer::readInt() throw (NBTException)
 {
     assert(mode == MODE_READING);
     if (4 + bufferPosition > bufferSize)
-        throw NbtException("4 + bufferPosition > bufferSize");
+        throw NBTException("4 + bufferPosition > bufferSize");
 
     int result;
     result = *((int*) (&buffer[bufferPosition]));
@@ -242,11 +242,11 @@ int Buffer::readInt() throw (NbtException)
     return result;
 }
 
-long long Buffer::readLong() throw (NbtException)
+long long Buffer::readLong() throw (NBTException)
 {
     assert(mode == MODE_READING);
     if (8 + bufferPosition > bufferSize)
-        throw NbtException("8 + bufferPosition > bufferSize");
+        throw NBTException("8 + bufferPosition > bufferSize");
 
     long long result;
     result = *((long long*) (&buffer[bufferPosition]));
@@ -257,7 +257,7 @@ long long Buffer::readLong() throw (NbtException)
 }
 
 
-double Buffer::readDouble() throw (NbtException)
+double Buffer::readDouble() throw (NBTException)
 {
     assert(mode == MODE_READING);
     LongToDouble dbl;
@@ -265,7 +265,7 @@ double Buffer::readDouble() throw (NbtException)
     return dbl.f;
 }
 
-float Buffer::readFloat() throw (NbtException)
+float Buffer::readFloat() throw (NBTException)
 {
     assert(mode == MODE_READING);
     IntToFloat dbl;
@@ -273,7 +273,7 @@ float Buffer::readFloat() throw (NbtException)
     return dbl.f;
 }
 
-void Buffer::readString(std::string& string) throw (NbtException)
+void Buffer::readString(std::string& string) throw (NBTException)
 {
     assert(mode == MODE_READING);
     int size = readShort();
@@ -301,7 +301,7 @@ void Buffer::readString(std::string& string) throw (NbtException)
 
 }
 
-void Buffer::writeByte(char value) throw (NbtException)
+void Buffer::writeByte(char value) throw (NBTException)
 {
     assert(mode == MODE_WRITING);
     if (bufferPosition + 1 >= bufferSize)
@@ -311,7 +311,7 @@ void Buffer::writeByte(char value) throw (NbtException)
     buffer[bufferPosition++] = value;
 }
 
-void Buffer::writeShort(short value) throw (NbtException)
+void Buffer::writeShort(short value) throw (NBTException)
 {
     assert(mode == MODE_WRITING);
     if (bufferPosition + 2 >= bufferSize)
@@ -324,7 +324,7 @@ void Buffer::writeShort(short value) throw (NbtException)
     bufferPosition += 2;
 }
 
-void Buffer::writeInt(int value) throw (NbtException)
+void Buffer::writeInt(int value) throw (NBTException)
 {
     assert(mode == MODE_WRITING);
     if (bufferPosition + 4 >= bufferSize)
@@ -337,7 +337,7 @@ void Buffer::writeInt(int value) throw (NbtException)
     bufferPosition += 4;
 }
 
-void Buffer::writeLong(long long value) throw (NbtException)
+void Buffer::writeLong(long long value) throw (NBTException)
 {
     assert(mode == MODE_WRITING);
     if (bufferPosition + 8 >= bufferSize)
@@ -350,7 +350,7 @@ void Buffer::writeLong(long long value) throw (NbtException)
     bufferPosition += 8;
 }
 
-void Buffer::writeFloat(float value) throw (NbtException)
+void Buffer::writeFloat(float value) throw (NBTException)
 {
     assert(mode == MODE_WRITING);
     IntToFloat itf;
@@ -358,7 +358,7 @@ void Buffer::writeFloat(float value) throw (NbtException)
     writeInt(itf.i);
 }
 
-void Buffer::writeDouble(double value) throw (NbtException)
+void Buffer::writeDouble(double value) throw (NBTException)
 {
     assert(mode == MODE_WRITING);
     LongToDouble dbl;
@@ -366,7 +366,7 @@ void Buffer::writeDouble(double value) throw (NbtException)
     writeLong(dbl.i);
 }
 
-void Buffer::writeString(const std::string& string) throw (NbtException)
+void Buffer::writeString(const std::string& string) throw (NBTException)
 {
     assert(mode == MODE_WRITING);
     writeShort(string.size());
@@ -386,7 +386,7 @@ void Buffer::writeString(const std::string& string) throw (NbtException)
     }
 }
 
-void Buffer::writeBuffer(const char* data, size_t size) throw (NbtException)
+void Buffer::writeBuffer(const char* data, size_t size) throw (NBTException)
 {
     assert(mode == MODE_WRITING);
     if (size > 0)

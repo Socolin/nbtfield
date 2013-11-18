@@ -1,12 +1,12 @@
 #ifndef NBTPRETTYPRINTER_H_
 #define NBTPRETTYPRINTER_H_
 
-#include "NbtField.h"
+#include <NBTField/NBTField.h>
 
 namespace NBT
 {
 
-class NBTPrettyPrinter : public NbtVisitor
+class NBTPrettyPrinter : public NBTVisitor
 {
 public:
     NBTPrettyPrinter();

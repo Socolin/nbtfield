@@ -25,7 +25,7 @@ enum eTagType
 };
 } /* namespace TagType */
 
-class NbtVisitor;
+class NBTVisitor;
 /**
  * This abstract class represent a Nbt tag.
  * A tag can have a name, and can contain data depending on his type.
@@ -71,7 +71,7 @@ public:
      * Accept a visitor, see design patern Visitor
      * @param v
      */
-    virtual void Accept(NbtVisitor &v) = 0;
+    virtual void Accept(NBTVisitor &v) = 0;
 
 protected:
     std::string name;

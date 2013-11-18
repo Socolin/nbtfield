@@ -54,6 +54,13 @@ public:
     Tag* Clone() override;
 
     /**
+     * Fill given variables with variables in list
+     * @param values values to fill
+     */
+    template<typename TagType, typename ValueType>
+    void FillVariablesWithList(std::initializer_list<ValueType*> values);
+
+    /**
      * Accept a visitor, see design patern Visitor
      * @param v
      */
@@ -65,5 +72,27 @@ private:
     size_t listSize;
 };
 
+
+template<typename TagType, typename ValueType>
+inline void TagList::FillVariablesWithList(std::initializer_list<ValueType*> values)
+{
+    size_t countTag = std::min(values.size(), listSize);
+    auto itr = values.begin();
+    for (size_t i = 0; i < countTag; i++)
+    {
+        Tag* tag = tagList[i];
+        if (tag == nullptr)
+            continue;
+        TagType* tagValue = tag->GetTagAs<TagType>();
+        if (tagValue == nullptr)
+            continue;
+        **itr = tagValue->GetValue();
+        itr++;
+    }
+}
+
+
 } /* namespace NBT */
+
+
 #endif /* TAGLIST_H_ */

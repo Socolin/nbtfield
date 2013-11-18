@@ -8,6 +8,7 @@ namespace NBT
 const size_t preallocBufferBaseSize = 32768;
 
 __thread u_int8_t* Buffer::preallocatedBuffer = nullptr;
+__thread size_t Buffer::preallocatedBufferSize = 0;
 
 Buffer::Buffer(uint8_t* compressedBuffer, unsigned int compressedLength)
     : mode(MODE_NONE)

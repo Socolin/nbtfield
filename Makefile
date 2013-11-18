@@ -59,11 +59,13 @@ install: $(TARGET_STA) $(TARGET_DYN) uninstall
 	@$(CP) $(TARGET_DYN) $(PREFIX)/lib && echo Copy $(TARGET_STA) in $(PREFIX)/lib
 	@$(CP) $(TARGET_STA) $(PREFIX)/lib && echo Copy $(TARGET_DYN) in $(PREFIX)/lib
 	@printf "\033[32mInstall done\033[0m\n"
+	ldconfig
 
 uninstall:
 	@($(RM) -r $(PREFIX)/include/$(LIB_NAME) && echo Removing include directory ) \
 	    || (printf "\033[31mRun this command as root\033[0m\n" && false)
 	@$(RM) $(PREFIX)/$(TARGET_STA) && echo Removing $(TARGET_STA)
 	@$(RM) $(PREFIX)/$(TARGET_DYN) && echo Removing $(TARGET_DYN)
+	ldconfig
 
 .PHONY: clean install uninstall

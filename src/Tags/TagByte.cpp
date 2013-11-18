@@ -29,6 +29,13 @@ unsigned char TagByte::GetUValue() const
     return value.u_char;
 }
 
+Tag* TagByte::Clone()
+{
+    TagByte* tag = new TagByte(value.raw_char);
+    tag->SetName(name);
+    return tag;
+}
+
 void TagByte::Accept(NbtVisitor& v)
 {
     v.Visit(this);

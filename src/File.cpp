@@ -17,6 +17,17 @@ File::File(const std::string& filename)
 {
 }
 
+File::File(const std::string& filename, Tag* root)
+    : SaveLoadSystem(root)
+    , mode(MODE_NONE)
+    , filename(filename)
+    , file(nullptr)
+    , bufferSize(0)
+    , bufferPosition(0)
+{
+
+}
+
 File::~File()
 {
     if (file)
@@ -88,6 +99,11 @@ bool File::Save()
 
     close();
     return true;
+}
+
+const std::string& File::GetFilename()
+{
+    return filename;
 }
 
 void File::close()

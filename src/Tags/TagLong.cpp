@@ -24,6 +24,13 @@ long long TagLong::GetValue() const
     return value;
 }
 
+Tag* TagLong::Clone()
+{
+    TagLong* tag = new TagLong(value);
+    tag->SetName(name);
+    return tag;
+}
+
 void TagLong::Accept(NbtVisitor& v)
 {
     v.Visit(this);

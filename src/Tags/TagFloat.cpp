@@ -25,6 +25,13 @@ float TagFloat::GetValue() const
     return value;
 }
 
+Tag* TagFloat::Clone()
+{
+    TagFloat* tag = new TagFloat(value);
+    tag->SetName(name);
+    return tag;
+}
+
 void TagFloat::Accept(NbtVisitor& v)
 {
     v.Visit(this);

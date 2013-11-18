@@ -28,11 +28,19 @@ public:
     void AddTag(Tag* tag);
 
     /**
-     * Get tag from his name
-     * @param name
+     * Get tag from his name, if exist.
+     * @param name name of tag
      * @return tag, or null ptr if not found
      */
     Tag* GetTag(const std::string& name) const;
+
+    /**
+     * Get tag from his name, if exist.
+     * Remove from map.
+     * @param name name of tag
+     * @return tag, or null ptr if not found
+     */
+    Tag* TakeTag(const std::string& name);
 
     /**
      * Return type casted into asked type.
@@ -47,6 +55,12 @@ public:
      * @return read only list of tag
      */
     const std::map<std::string, Tag*>& GetTags() const;
+
+    /**
+     * Do a clone of tag
+     * @return a copy ot tag
+     */
+    Tag* Clone() override;
 
     /**
      * Accept a visitor, see design patern Visitor

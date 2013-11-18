@@ -62,6 +62,12 @@ public:
     const std::string& GetName() const;
 
     /**
+     * Do a clone of tag
+     * @return a copy ot tag
+     */
+    virtual Tag* Clone() = 0;
+
+    /**
      * Accept a visitor, see design patern Visitor
      * @param v
      */

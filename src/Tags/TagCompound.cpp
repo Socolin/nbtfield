@@ -37,9 +37,32 @@ Tag* TagCompound::GetTag(const std::string& name) const
     return tagItr->second;
 }
 
+Tag* TagCompound::TakeTag(const std::string& name)
+{
+    auto tagItr = tagMap.find(name);
+    if (tagItr == tagMap.end())
+    {
+        return nullptr;
+    }
+    Tag* tag = tagItr->second;
+    tagMap.erase(tagItr);
+    return tag;
+}
+
 const std::map<std::string, Tag*>& TagCompound::GetTags() const
 {
     return tagMap;
+}
+
+Tag* TagCompound::Clone()
+{
+    TagCompound* tag = new TagCompound();
+    tag->SetName(name);
+    for (auto tagItr : tagMap)
+    {
+        tag->AddTag(tagItr.second->Clone());
+    }
+    return tag;
 }
 
 void TagCompound::Accept(NbtVisitor& v)

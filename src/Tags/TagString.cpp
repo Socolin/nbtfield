@@ -24,6 +24,13 @@ const std::string& TagString::GetValue() const
     return value;
 }
 
+Tag* TagString::Clone()
+{
+    TagString* tag = new TagString(value);
+    tag->SetName(name);
+    return tag;
+}
+
 void TagString::Accept(NbtVisitor& v)
 {
     v.Visit(this);

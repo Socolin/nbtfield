@@ -1,5 +1,7 @@
 #include "TagByteArray.h"
 
+#include <cstring>
+
 #include "NbtVisitor.h"
 
 namespace NBT
@@ -36,6 +38,14 @@ char* TagByteArray::TakeData()
     char* value = array;
     array = nullptr;
     return value;
+}
+
+Tag* TagByteArray::Clone()
+{
+    TagByteArray* tag = new TagByteArray(size);
+    tag->SetName(name);
+    memcpy(tag->GetData(), array, size);
+    return tag;
 }
 
 void TagByteArray::Accept(NbtVisitor& v)

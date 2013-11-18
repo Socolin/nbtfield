@@ -1,6 +1,5 @@
 #include "TagList.h"
 
-#include "NbtAssert.h"
 #include "NbtVisitor.h"
 
 namespace NBT
@@ -8,6 +7,7 @@ namespace NBT
 
 TagList::TagList(TagType::eTagType listType)
     : listType(listType)
+    , listSize(0)
 {
 }
 
@@ -23,10 +23,15 @@ TagType::eTagType TagList::GetType() const
     return TagType::TAG_LIST;
 }
 
-void TagList::AddTag(Tag* tag)
+void TagList::AddTag(Tag* tag) throw (NbtException)
 {
-    NBT_ASSERT(tag->GetType() == listType, "listType: " << listType << " tag:" << tag->GetType() );
-    tagList.push_back(tag);
+    if (tag->GetType() == listType)
+    {
+        tagList.push_back(tag);
+        listSize++;
+    }
+    else
+        throw NbtException("Invalid tag type");
 }
 
 const std::vector<Tag*>& TagList::GetTagList() const
@@ -37,6 +42,28 @@ const std::vector<Tag*>& TagList::GetTagList() const
 TagType::eTagType TagList::GetListType() const
 {
     return listType;
+}
+
+Tag* TagList::TakeTag(size_t pos)
+{
+    Tag* tag = nullptr;
+    if (pos < listSize)
+    {
+        tag = tagList[pos];
+        tagList.erase(tagList.begin() + pos);
+    }
+    return tag;
+}
+
+Tag* TagList::Clone()
+{
+    TagList* tag = new TagList(listType);
+    tag->SetName(name);
+    for (Tag* t: tagList)
+    {
+        tag->AddTag(t->Clone());
+    }
+    return tag;
 }
 
 void TagList::Accept(NbtVisitor& v)

@@ -90,37 +90,37 @@ void SaveLoadSystem::ClearRoot()
     root = nullptr;
 }
 
-inline Tag* SaveLoadSystem::readTagByte() throw (NbtException)
+Tag* SaveLoadSystem::readTagByte() throw (NbtException)
 {
     char value = readByte();
     return new TagByte(value);
 }
-inline Tag* SaveLoadSystem::readTagShort() throw (NbtException)
+Tag* SaveLoadSystem::readTagShort() throw (NbtException)
 {
     short value = readShort();
     return new TagShort(value);
 }
-inline Tag* SaveLoadSystem::readTagInt() throw (NbtException)
+Tag* SaveLoadSystem::readTagInt() throw (NbtException)
 {
     int value = readInt();
     return new TagInt(value);
 }
-inline Tag* SaveLoadSystem::readTagLong() throw (NbtException)
+Tag* SaveLoadSystem::readTagLong() throw (NbtException)
 {
     long long value = readLong();
     return new TagLong(value);
 }
-inline Tag* SaveLoadSystem::readTagFloat() throw (NbtException)
+Tag* SaveLoadSystem::readTagFloat() throw (NbtException)
 {
     float value = readFloat();
     return new TagFloat(value);
 }
-inline Tag* SaveLoadSystem::readTagDouble() throw (NbtException)
+Tag* SaveLoadSystem::readTagDouble() throw (NbtException)
 {
     double value = readDouble();
     return new TagDouble(value);
 }
-inline Tag* SaveLoadSystem::readTagByteArray() throw (NbtException)
+Tag* SaveLoadSystem::readTagByteArray() throw (NbtException)
 {
     int size = readInt();
 
@@ -132,13 +132,13 @@ inline Tag* SaveLoadSystem::readTagByteArray() throw (NbtException)
     return tagByteArray;
 }
 
-inline Tag* SaveLoadSystem::readTagString() throw (NbtException)
+Tag* SaveLoadSystem::readTagString() throw (NbtException)
 {
     std::string value;
     readString(value);
     return new TagString(value);
 }
-inline Tag* SaveLoadSystem::readTagList() throw (NbtException)
+Tag* SaveLoadSystem::readTagList() throw (NbtException)
 {
     char type = readByte();
     int len = readInt();
@@ -153,7 +153,7 @@ inline Tag* SaveLoadSystem::readTagList() throw (NbtException)
 
     return tag;
 }
-inline Tag* SaveLoadSystem::readTagCompound() throw (NbtException)
+Tag* SaveLoadSystem::readTagCompound() throw (NbtException)
 {
     TagCompound* tag = new TagCompound();
     Tag* t = readTag();
@@ -168,7 +168,7 @@ inline Tag* SaveLoadSystem::readTagCompound() throw (NbtException)
     return tag;
 }
 
-inline Tag* SaveLoadSystem::readTagIntArray() throw (NbtException)
+Tag* SaveLoadSystem::readTagIntArray() throw (NbtException)
 {
     int size = readInt();
 

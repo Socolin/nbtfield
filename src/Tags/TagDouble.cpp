@@ -24,6 +24,13 @@ double TagDouble::GetValue() const
     return value;
 }
 
+Tag* TagDouble::Clone()
+{
+    TagDouble* tag = new TagDouble(value);
+    tag->SetName(name);
+    return tag;
+}
+
 void TagDouble::Accept(NbtVisitor& v)
 {
     v.Visit(this);

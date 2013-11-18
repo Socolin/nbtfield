@@ -27,6 +27,12 @@ public:
     const std::string& GetValue() const;
 
     /**
+     * Do a clone of tag
+     * @return a copy ot tag
+     */
+    Tag* Clone() override;
+
+    /**
      * Accept a visitor, see design patern Visitor
      * @param v
      */

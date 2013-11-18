@@ -5,6 +5,8 @@
 
 #include <vector>
 
+#include "NbtException.h"
+
 namespace NBT
 {
 
@@ -24,7 +26,7 @@ public:
      * Add a tag to list
      * @param tag tag to add
      */
-    void AddTag(Tag* tag);
+    void AddTag(Tag* tag) throw (NbtException);
 
     /**
      * Get list of tag, can't edit the list from here, just for read
@@ -39,6 +41,19 @@ public:
     TagType::eTagType GetListType() const;
 
     /**
+     * Return tag at asked pos, and remove it from list.
+     * @param pos index in list, start at 0
+     * @return a tag, or nullptr if out of range.
+     */
+    Tag* TakeTag(size_t pos);
+
+    /**
+     * Do a clone of tag
+     * @return a copy ot tag
+     */
+    Tag* Clone() override;
+
+    /**
      * Accept a visitor, see design patern Visitor
      * @param v
      */
@@ -47,6 +62,7 @@ public:
 private:
     TagType::eTagType listType;
     std::vector<Tag*> tagList;
+    size_t listSize;
 };
 
 } /* namespace NBT */

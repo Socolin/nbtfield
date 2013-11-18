@@ -24,6 +24,13 @@ int TagInt::GetValue() const
     return value;
 }
 
+Tag* TagInt::Clone()
+{
+    TagInt* tag = new TagInt(value);
+    tag->SetName(name);
+    return tag;
+}
+
 void TagInt::Accept(NbtVisitor& v)
 {
     v.Visit(this);

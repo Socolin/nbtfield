@@ -24,6 +24,13 @@ short TagShort::GetValue() const
     return value;
 }
 
+Tag* TagShort::Clone()
+{
+    TagShort* tag = new TagShort(value);
+    tag->SetName(name);
+    return tag;
+}
+
 void TagShort::Accept(NbtVisitor& v)
 {
     v.Visit(this);

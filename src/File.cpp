@@ -171,12 +171,10 @@ short File::readShort() throw (NbtException)
             throw NbtException("2 + bufferPosition > bufferSize");
     }
 
-    short result;
-    result = *((short*) (&buffer[bufferPosition]));
-    result = be16toh(result);
+    short* resultPos = (short*)(buffer + bufferPosition);
     bufferPosition += 2;
 
-    return result;
+    return be16toh(*resultPos);
 }
 
 int File::readInt() throw (NbtException)
@@ -188,12 +186,10 @@ int File::readInt() throw (NbtException)
             throw NbtException("4 + bufferPosition > bufferSize");
     }
 
-    int result;
-    result = *((int*) (&buffer[bufferPosition]));
-    result = be32toh(result);
+    int* resultPos = (int*)(buffer + bufferPosition);
     bufferPosition += 4;
 
-    return result;
+    return be32toh(*resultPos);
 }
 
 long long File::readLong() throw (NbtException)
@@ -205,12 +201,10 @@ long long File::readLong() throw (NbtException)
             throw NbtException("8 + bufferPosition > bufferSize");
     }
 
-    long long result;
-    result = *((long long*) (&buffer[bufferPosition]));
-    result = be64toh(result);
+    long long* resultPos = (long long*)(buffer + bufferPosition);
     bufferPosition += 8;
 
-    return result;
+    return be64toh(*resultPos);
 }
 
 
@@ -271,8 +265,8 @@ void File::writeShort(short value) throw (NbtException)
         writeFlush();
     }
 
-    short writeValue = htobe16(value);
-    *((short*) (&buffer[bufferPosition])) = writeValue;
+    short* writePos = (short*)(buffer + bufferPosition);
+    *writePos = htobe16(value);
     bufferPosition += 2;
 }
 
@@ -283,8 +277,8 @@ void File::writeInt(int value) throw (NbtException)
         writeFlush();
     }
 
-    int writeValue = htobe32(value);
-    *((int*) (&buffer[bufferPosition])) = writeValue;
+    int* writePos = (int*)(buffer + bufferPosition);
+    *writePos = htobe32(value);
     bufferPosition += 4;
 }
 
@@ -295,8 +289,8 @@ void File::writeLong(long long value) throw (NbtException)
         writeFlush();
     }
 
-    long long writeValue = htobe64(value);
-    *((long long*) (&buffer[bufferPosition])) = writeValue;
+    long long * writePos = (long long *)(buffer + bufferPosition);
+    *writePos = htobe64(value);
     bufferPosition += 8;
 }
 

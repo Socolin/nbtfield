@@ -2,6 +2,14 @@
 
 #include "NBTVisitor.h"
 
+#include "TagByte.h"
+#include "TagShort.h"
+#include "TagInt.h"
+#include "TagLong.h"
+#include "TagFloat.h"
+#include "TagDouble.h"
+#include "TagString.h"
+
 namespace NBT
 {
 
@@ -54,6 +62,11 @@ const std::map<std::string, Tag*>& TagCompound::GetTags() const
     return tagMap;
 }
 
+bool TagCompound::HasKey(const std::string& string) const
+{
+    return tagMap.find(string) != tagMap.end();
+}
+
 Tag* TagCompound::Clone()
 {
     TagCompound* tag = new TagCompound();
@@ -70,5 +83,84 @@ void TagCompound::Accept(NBTVisitor& v)
     v.Visit(this);
 }
 
-} /* namespace NBT */
+char TagCompound::GetByte(const std::string& key, const char defaultValue) const
+{
+    TagByte* tag = GetTagAs<TagByte>(key);
+    if (tag)
+    {
+        return tag->GetValue();
+    }
+    return defaultValue;
+}
 
+short TagCompound::GetShort(const std::string& key, const short defaultValue) const
+{
+    TagShort* tag = GetTagAs<TagShort>(key);
+    if (tag)
+    {
+        return tag->GetValue();
+    }
+    return defaultValue;
+}
+
+int TagCompound::GetInt(const std::string& key, const int defaultValue) const
+{
+    TagInt* tag = GetTagAs<TagInt>(key);
+    if (tag)
+    {
+        return tag->GetValue();
+    }
+    return defaultValue;
+}
+
+long long TagCompound::GetLong(const std::string& key, const long long defaultValue) const
+{
+    TagLong* tag = GetTagAs<TagLong>(key);
+    if (tag)
+    {
+        return tag->GetValue();
+    }
+    return defaultValue;
+}
+
+bool TagCompound::GetBool(const std::string& key, const bool defaultValue) const
+{
+    TagByte* tag = GetTagAs<TagByte>(key);
+    if (tag)
+    {
+        return tag->GetValue();
+    }
+    return defaultValue;
+}
+
+float TagCompound::GetFloat(const std::string& key, const float defaultValue) const
+{
+    TagFloat* tag = GetTagAs<TagFloat>(key);
+    if (tag)
+    {
+        return tag->GetValue();
+    }
+    return defaultValue;
+}
+
+double TagCompound::GetDouble(const std::string& key, const double defaultValue) const
+{
+    TagDouble* tag = GetTagAs<TagDouble>(key);
+    if (tag)
+    {
+        return tag->GetValue();
+    }
+    return defaultValue;
+}
+
+std::string TagCompound::GetString(const std::string& key, const std::string& defaultValue) const
+{
+    TagString* tag = GetTagAs<TagString>(key);
+    if (tag)
+    {
+        return tag->GetValue();
+    }
+    return defaultValue;
+}
+
+} /* namespace NBT */

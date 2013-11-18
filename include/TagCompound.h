@@ -57,6 +57,13 @@ public:
     const std::map<std::string, Tag*>& GetTags() const;
 
     /**
+     * Check if tag with asked name is present
+     * @param string name of asked tag
+     * @return true if present in tag
+     */
+    bool HasKey(const std::string& string) const;
+
+    /**
      * Do a clone of tag
      * @return a copy ot tag
      */
@@ -67,6 +74,15 @@ public:
      * @param v
      */
     virtual void Accept(NBTVisitor &v) override;
+
+    char GetByte(const std::string &key, const char defaultValue) const;
+    short GetShort(const std::string &key, const short defaultValue) const;
+    int GetInt(const std::string &key, const int defaultValue) const;
+    long long GetLong(const std::string &key, const long long defaultValue) const;
+    bool GetBool(const std::string &key, const bool defaultValue) const;
+    float GetFloat(const std::string &key, const float defaultValue) const;
+    double GetDouble(const std::string &key, const double defaultValue) const;
+    std::string GetString(const std::string &key, const std::string& defaultValue) const;
 
 private:
     std::map<std::string, Tag*> tagMap;

@@ -77,6 +77,11 @@ public:
     Tag* TakeRoot();
 
     /**
+     * Set root = nullptr, then it will be not delete on object destruction
+     */
+    void ClearRoot();
+
+    /**
      * If an error occur, you can call this method to get reason of the error.
      * @return an error message, or empty string if no error occur
      */

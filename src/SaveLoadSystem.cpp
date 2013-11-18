@@ -85,6 +85,11 @@ Tag* SaveLoadSystem::TakeRoot()
     return root_tag;
 }
 
+void SaveLoadSystem::ClearRoot()
+{
+    root = nullptr;
+}
+
 inline Tag* SaveLoadSystem::readTagByte() throw (NbtException)
 {
     char value = readByte();

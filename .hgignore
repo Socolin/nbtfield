@@ -9,3 +9,6 @@ syntax:glob
 .settings
 *.dat
 testnbt
+*.out
+benchmark
+Makefile.mk

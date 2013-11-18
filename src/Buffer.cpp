@@ -79,8 +79,9 @@ bool Buffer::Load()
         return false;
     }
 
-    buffer = reinterpret_cast<char*>(preallocatedBufferSize);
+    buffer = reinterpret_cast<char*>(preallocatedBuffer);
     bufferSize = deflatedSize;
+    bufferPosition = 0;
 
     try
     {

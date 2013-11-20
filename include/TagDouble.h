@@ -22,7 +22,7 @@ public:
      * Define value of tag
      * @param newValue new value
      */
-    void SetValue(short newValue);
+    void SetValue(double newValue);
 
     /**
      * Get value of tag

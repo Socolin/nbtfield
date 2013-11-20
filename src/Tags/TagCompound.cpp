@@ -32,6 +32,8 @@ TagType::eTagType TagCompound::GetType() const
 
 void TagCompound::AddTag(Tag* tag)
 {
+    Tag* oldTag = tagMap[tag->GetName()];
+    delete oldTag;
     tagMap[tag->GetName()] = tag;
 }
 

@@ -19,6 +19,13 @@ public:
     TagType::eTagType GetType() const override;
 
     /**
+     * Change array contained in tag, delete the previous array
+     * @param newArray new pointer to char array
+     * @param newSize size of array
+     */
+    void SetArray(char* newArray, size_t newSize);
+
+    /**
      * Get data of array
      * @return value as float
      */

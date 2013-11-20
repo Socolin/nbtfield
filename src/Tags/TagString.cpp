@@ -19,6 +19,11 @@ TagType::eTagType TagString::GetType() const
     return TagType::TAG_STRING;
 }
 
+void TagString::SetValue(const std::string& newValue)
+{
+    value = newValue;
+}
+
 const std::string& TagString::GetValue() const
 {
     return value;

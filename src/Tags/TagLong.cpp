@@ -19,6 +19,11 @@ TagType::eTagType TagLong::GetType() const
     return TagType::TAG_LONG;
 }
 
+void TagLong::SetValue(float newValue)
+{
+    value = newValue;
+}
+
 long long TagLong::GetValue() const
 {
     return value;

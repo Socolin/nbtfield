@@ -22,7 +22,8 @@ public:
     TagType::eTagType GetType() const override;
 
     /**
-     * Add tag to map
+     * Add tag to map, if another tag with same name is already
+     * in tag, the new replace, and old is delete
      * @param tag tag
      */
     void AddTag(Tag* tag);

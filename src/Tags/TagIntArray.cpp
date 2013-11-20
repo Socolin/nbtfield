@@ -23,6 +23,13 @@ TagType::eTagType TagIntArray::GetType() const
     return TagType::TAG_INT_ARRAY;
 }
 
+void TagIntArray::SetArray(int* newArray, size_t newSize)
+{
+    delete[] array;
+    array = newArray;
+    size = newSize;
+}
+
 int* TagIntArray::GetData() const
 {
     return array;
@@ -54,3 +61,4 @@ void TagIntArray::Accept(NBTVisitor& v)
 }
 
 } /* namespace NBT */
+

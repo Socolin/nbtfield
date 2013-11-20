@@ -20,6 +20,11 @@ TagType::eTagType TagFloat::GetType() const
     return TagType::TAG_FLOAT;
 }
 
+void TagFloat::SetValue(float newValue)
+{
+    value = newValue;
+}
+
 float TagFloat::GetValue() const
 {
     return value;
@@ -38,3 +43,4 @@ void TagFloat::Accept(NBTVisitor& v)
 }
 
 } /* namespace NBT */
+

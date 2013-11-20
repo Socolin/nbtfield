@@ -19,6 +19,11 @@ TagType::eTagType TagInt::GetType() const
     return TagType::TAG_INT;
 }
 
+void TagInt::SetValue(float newValue)
+{
+    value = newValue;
+}
+
 int TagInt::GetValue() const
 {
     return value;

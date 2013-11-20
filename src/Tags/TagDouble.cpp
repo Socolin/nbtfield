@@ -19,6 +19,11 @@ TagType::eTagType TagDouble::GetType() const
     return TagType::TAG_DOUBLE;
 }
 
+void TagDouble::SetValue(short newValue)
+{
+    value = newValue;
+}
+
 double TagDouble::GetValue() const
 {
     return value;

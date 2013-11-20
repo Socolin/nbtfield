@@ -21,6 +21,12 @@ public:
     TagType::eTagType GetType() const override;
 
     /**
+     * Define value of tag
+     * @param newValue new value
+     */
+    void SetValue(const std::string& newValue);
+
+    /**
      * Get value of tag
      * @return value as string
      */

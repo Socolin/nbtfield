@@ -23,6 +23,13 @@ TagType::eTagType TagByteArray::GetType() const
     return TagType::TAG_BYTE_ARRAY;
 }
 
+void TagByteArray::SetArray(char* newArray, size_t newSize)
+{
+    delete[] array;
+    array = newArray;
+    size = newSize;
+}
+
 char* TagByteArray::GetData() const
 {
     return array;

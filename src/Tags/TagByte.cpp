@@ -19,6 +19,11 @@ TagType::eTagType TagByte::GetType() const
     return TagType::TAG_BYTE;
 }
 
+void TagByte::SetValue(char newValue)
+{
+    value.raw_char = newValue;
+}
+
 signed char TagByte::GetValue() const
 {
     return value.s_char;

@@ -12,13 +12,14 @@ FILES=NBTPrettyPrinter.cpp
 SRC=$(addprefix src/, $(FILES))
 OBJS=$(SRC:.cpp=.o)
 
-all:$(TARGET) benchmark
+all:$(TARGET) benchmark nbttotext
 
 $(TARGET):$(OBJS) src/testnbt.o
 	$(CXX) $(LDFLAGS) $^ $(LDLIBS) -o $@
 
 benchmark:$(OBJS) src/benchmark.o
 	$(CXX) $(LDFLAGS) $^ $(LDLIBS) -o $@
-
+nbttotext:$(OBJS) src/nbttotext.o
+	$(CXX) $(LDFLAGS) $^ $(LDLIBS) -o $@
 clean:
 	$(RM) $(TARGET) $(OBJS) src/benchmark.o src/testnbt.o

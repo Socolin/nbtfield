@@ -19,6 +19,11 @@ TagType::eTagType TagShort::GetType() const
     return TagType::TAG_SHORT;
 }
 
+void TagShort::SetValue(short newValue)
+{
+    value = newValue;
+}
+
 short TagShort::GetValue() const
 {
     return value;

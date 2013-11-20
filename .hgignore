@@ -12,3 +12,5 @@ testnbt
 *.out
 benchmark
 Makefile.mk
+nbttotext
+nbtedit

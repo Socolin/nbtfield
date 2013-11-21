@@ -2,6 +2,7 @@
 
 #include <cassert>
 #include <cstring>
+#include <iostream>
 
 #include "Tag.h"
 
@@ -83,7 +84,7 @@ bool File::Save()
     gzsetparams(file, Z_DEFAULT_COMPRESSION ,Z_DEFAULT_STRATEGY);
 
     bufferPosition = 0;
-    bufferSize = BUFFER_SIZE;
+    bufferSize = FILE_BUFFER_SIZE;
 
     try
     {
@@ -134,19 +135,27 @@ void File::readDataToBuffer(char* data, int size) throw (NBTException)
 
 void File::readBuffer() throw (NBTException)
 {
-    memmove(buffer, buffer + bufferPosition, bufferSize - bufferPosition);
-    bufferPosition = bufferSize - bufferPosition;
-    bufferSize = gzread(file, buffer, BUFFER_SIZE - bufferPosition);
+    if (bufferPosition)
+    {
+        memmove(buffer, buffer + bufferPosition, bufferSize - bufferPosition);
+        bufferSize = bufferSize - bufferPosition;
+        if (bufferSize == FILE_BUFFER_SIZE)
+        {
+            throw NBTException("Buffer to small");
+        }
+        bufferPosition = 0;
+    }
+    int readed = gzread(file, buffer + bufferSize, FILE_BUFFER_SIZE - bufferSize);
+    bufferSize += readed;
 
-    if (bufferSize == Z_OK)
+    if (readed == Z_OK)
     {
         throw NBTException("End of file reached");
     }
-    else if (bufferSize < 0)
+    else if (readed < 0)
     {
         int errnum;
         errorMessage = gzerror(file, &errnum);
-
         throw NBTException("Error while reading gzread: " + errorMessage);
     }
 }
@@ -225,7 +234,10 @@ float File::readFloat() throw (NBTException)
 void File::readString(std::string& string) throw (NBTException)
 {
     int size = readShort();
-
+    if (size < 0)
+    {
+        throw NBTException("string size < 0");
+    }
     string.reserve(size);
 
     int readed = 0;
@@ -241,12 +253,11 @@ void File::readString(std::string& string) throw (NBTException)
     {
         readBuffer();
         avaible = (bufferSize - bufferPosition);
-        toRead = std::min(avaible, size);
+        toRead = std::min(avaible, size - readed);
         string.append(buffer + bufferPosition, toRead);
         bufferPosition += toRead;
         readed += toRead;
     }
-
 }
 
 void File::writeByte(char value) throw (NBTException)

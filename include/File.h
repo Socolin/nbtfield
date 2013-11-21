@@ -3,7 +3,7 @@
 
 #include "SaveLoadSystem.h"
 
-#define BUFFER_SIZE 2048
+#define FILE_BUFFER_SIZE 2048
 
 namespace NBT
 {
@@ -88,11 +88,11 @@ private:
     };
 private:
     eMode mode;
-    char buffer[BUFFER_SIZE];
     std::string filename;
     gzFile file;
     int bufferSize;
     int bufferPosition;
+    char buffer[FILE_BUFFER_SIZE];
 };
 
 } /* namespace NBT */

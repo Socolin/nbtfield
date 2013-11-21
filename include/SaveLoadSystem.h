@@ -6,8 +6,6 @@
 
 #include "NBTException.h"
 
-#define BUFFER_SIZE 2048
-
 namespace NBT
 {
 

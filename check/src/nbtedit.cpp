@@ -7,12 +7,19 @@
 int main(int argc, char **argv) {
     if (argc < 4)
     {
-        std::cerr << "Usage: " << argv[0] << " nbtfile type tag [subtag1 [...]]" << std::endl;
+        std::cerr << "Usage: " << argv[0] << " nbtfile type tag [subtag1 [...]] value" << std::endl;
         return 1;
     }
+    int i = 1;
+    bool list = false;
+    if (std::string(argv[i]) == "--list")
+    {
+        list = true;
+        i++;
+    }
 
-    NBT::File file(argv[1]);
-    std::string type = argv[2];
+    NBT::File file(argv[i++]);
+    std::string type = argv[i++];
 
     if (!file.Load())
     {
@@ -23,7 +30,6 @@ int main(int argc, char **argv) {
          // Get the tag from file, then next file.GetRoot or file.TakeRoot will return nullptr
         NBT::Tag* tag = file.GetRoot();
 
-        int i = 3;
         for (; i < argc - 1; i++)
         {
             if (!tag)
@@ -33,6 +39,23 @@ int main(int argc, char **argv) {
             }
             NBT::TagCompound* compound = tag->GetTagAs<NBT::TagCompound>();
             tag = compound->GetTag(argv[i]);
+        }
+        if (list)
+        {
+            NBT::TagCompound* compound = tag->GetTagAs<NBT::TagCompound>();
+            if (compound)
+            {
+                tag = compound->GetTag(argv[i]);
+                if (compound)
+                {
+                    compound = tag->GetTagAs<NBT::TagCompound>();
+                    for (auto compoundItr : compound->GetTags())
+                    {
+                        std::cout << compoundItr.first << std::endl;
+                    }
+                }
+            }
+            return 0;
         }
         if (!tag)
         {

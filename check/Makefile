@@ -21,7 +21,7 @@ benchmark:$(OBJS) src/benchmark.o
 	$(CXX) $(LDFLAGS) $^ $(LDLIBS) -o $@
 nbttotext:$(OBJS) src/nbttotext.o
 	$(CXX) $(LDFLAGS) $^ $(LDLIBS) -o $@
-nnbtedit:$(OBJS) src/nbtedit.o
+nbtedit:$(OBJS) src/nbtedit.o
 	$(CXX) $(LDFLAGS) $^ $(LDLIBS) -o $@
 nbtsearch:$(OBJS) src/nbtsearch.o
 	$(CXX) $(LDFLAGS) $^ $(LDLIBS) -o $@

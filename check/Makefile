@@ -7,7 +7,7 @@ TARGET=testnbt
 
 include ../Makefile.mk
 
-FILES=NBTPrettyPrinter.cpp NBTSearchItem.cpp
+FILES=NBTPrettyPrinter.cpp NBTSearchItem.cpp NBTPhpPrinter.cpp
 
 SRC=$(addprefix src/, $(FILES))
 OBJS=$(SRC:.cpp=.o)

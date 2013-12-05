@@ -7,6 +7,11 @@ Tag::Tag()
 {
 }
 
+Tag::Tag(const std::string& tagName)
+    : name(tagName)
+{
+}
+
 Tag::~Tag()
 {
 }
@@ -22,4 +27,3 @@ const std::string& Tag::GetName() const
 }
 
 } /* namespace NBT */
-

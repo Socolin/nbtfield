@@ -15,6 +15,8 @@ class TagList : public Tag
 public:
     TagList(TagType::eTagType listType);
     TagList(const std::string& tagName, TagType::eTagType listType);
+    explicit TagList(const std::string& tagName, std::initializer_list<float> values);
+    explicit TagList(const std::string& tagName, std::initializer_list<double> values);
     virtual ~TagList();
 
     /**

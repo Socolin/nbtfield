@@ -2,6 +2,9 @@
 
 #include "NBTVisitor.h"
 
+#include "TagFloat.h"
+#include "TagDouble.h"
+
 namespace NBT
 {
 
@@ -16,6 +19,30 @@ NBT::TagList::TagList(const std::string& tagName, TagType::eTagType listType)
     , listType(listType)
     , listSize(0)
 {
+}
+
+TagList::TagList(const std::string& tagName, std::initializer_list<float> values)
+    : Tag(tagName)
+    , listType(NBT::TagType::TAG_FLOAT)
+    , listSize(0)
+{
+    for (float f : values)
+    {
+        TagFloat* tag = new TagFloat(f);
+        tagList.push_back(tag);
+    }
+}
+
+TagList::TagList(const std::string& tagName, std::initializer_list<double> values)
+    : Tag(tagName)
+    , listType(NBT::TagType::TAG_DOUBLE)
+    , listSize(0)
+{
+    for (double d : values)
+    {
+        TagDouble* tag = new TagDouble(d);
+        tagList.push_back(tag);
+    }
 }
 
 TagList::~TagList()
@@ -79,3 +106,4 @@ void TagList::Accept(NBTVisitor& v)
 }
 
 } /* namespace NBT */
+

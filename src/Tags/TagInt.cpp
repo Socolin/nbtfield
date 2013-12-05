@@ -10,6 +10,12 @@ TagInt::TagInt(int value)
 {
 }
 
+TagInt::TagInt(const std::string& tagName, int value)
+    : Tag(tagName)
+    , value(value)
+{
+}
+
 TagInt::~TagInt()
 {
 }

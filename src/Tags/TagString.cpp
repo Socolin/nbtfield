@@ -9,6 +9,11 @@ TagString::TagString(const std::string& value)
     : value(value)
 {
 }
+TagString::TagString(const std::string& tagName, const std::string& value)
+    : Tag(tagName)
+    , value(value)
+{
+}
 
 TagString::~TagString()
 {
@@ -42,3 +47,4 @@ void TagString::Accept(NBTVisitor& v)
 }
 
 } /* namespace NBT */
+

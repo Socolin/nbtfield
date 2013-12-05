@@ -8,7 +8,12 @@ namespace NBT
 TagFloat::TagFloat(float value)
     : value(value)
 {
+}
 
+TagFloat::TagFloat(const std::string& tagName, float value)
+    : Tag(tagName)
+    , value(value)
+{
 }
 
 TagFloat::~TagFloat()
@@ -43,4 +48,3 @@ void TagFloat::Accept(NBTVisitor& v)
 }
 
 } /* namespace NBT */
-

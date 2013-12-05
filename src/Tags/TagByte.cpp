@@ -10,6 +10,12 @@ TagByte::TagByte(char value)
     this->value.raw_char = value;
 }
 
+TagByte::TagByte(const std::string& tagName, char value)
+    : Tag(tagName)
+{
+    this->value.raw_char = value;
+}
+
 TagByte::~TagByte()
 {
 }
@@ -47,3 +53,4 @@ void TagByte::Accept(NBTVisitor& v)
 }
 
 } /* namespace NBT */
+

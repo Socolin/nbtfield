@@ -10,6 +10,7 @@ class TagDouble : public Tag
 {
 public:
     TagDouble(double value);
+    TagDouble(const std::string& tagName, double value);
     virtual ~TagDouble();
 
     /**

@@ -10,6 +10,7 @@ class TagByteArray : public Tag
 {
 public:
     TagByteArray(size_t size);
+    TagByteArray(const std::string& tagName, size_t size);
     virtual ~TagByteArray();
 
     /**

@@ -10,6 +10,12 @@ TagDouble::TagDouble(double value)
 {
 }
 
+TagDouble::TagDouble(const std::string& tagName, double value)
+    : Tag(tagName)
+    , value(value)
+{
+}
+
 TagDouble::~TagDouble()
 {
 }
@@ -42,3 +48,4 @@ void TagDouble::Accept(NBTVisitor& v)
 }
 
 } /* namespace NBT */
+

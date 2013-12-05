@@ -11,6 +11,13 @@ TagList::TagList(TagType::eTagType listType)
 {
 }
 
+NBT::TagList::TagList(const std::string& tagName, TagType::eTagType listType)
+    : Tag(tagName)
+    , listType(listType)
+    , listSize(0)
+{
+}
+
 TagList::~TagList()
 {
     for (Tag* tag : tagList)

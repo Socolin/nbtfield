@@ -10,6 +10,7 @@ class TagIntArray : public Tag
 {
 public:
     TagIntArray(size_t size);
+    TagIntArray(const std::string& tagName, size_t size);
     virtual ~TagIntArray();
 
     /**

@@ -13,6 +13,7 @@ class TagCompound : public Tag
 {
 public:
     TagCompound();
+    TagCompound(const std::string& tagName);
     virtual ~TagCompound();
 
     /**

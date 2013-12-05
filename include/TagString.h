@@ -12,6 +12,7 @@ class TagString : public Tag
 {
 public:
     TagString(const std::string& value);
+    TagString(const std::string& tagName, const std::string& value);
     virtual ~TagString();
 
     /**

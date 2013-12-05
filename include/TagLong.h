@@ -10,6 +10,7 @@ class TagLong : public Tag
 {
 public:
     TagLong(long long value);
+    TagLong(const std::string& tagName, long long value);
     virtual ~TagLong();
 
     /**

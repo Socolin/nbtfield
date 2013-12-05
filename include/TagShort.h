@@ -10,6 +10,7 @@ class TagShort : public Tag
 {
 public:
     TagShort(short value);
+    TagShort(const std::string& tagName, short value);
     virtual ~TagShort();
 
     /**

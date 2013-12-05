@@ -13,6 +13,13 @@ TagByteArray::TagByteArray(size_t size)
     array = new char[size];
 }
 
+TagByteArray::TagByteArray(const std::string& tagName, size_t size)
+    : Tag(tagName)
+    , size(size)
+{
+    array = new char[size];
+}
+
 TagByteArray::~TagByteArray()
 {
     delete[] array;
@@ -61,3 +68,4 @@ void TagByteArray::Accept(NBTVisitor& v)
 }
 
 } /* namespace NBT */
+

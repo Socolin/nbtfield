@@ -10,6 +10,7 @@ class TagFloat : public Tag
 {
 public:
     TagFloat(float value);
+    TagFloat(const std::string& tagName, float value);
     virtual ~TagFloat();
 
     /**

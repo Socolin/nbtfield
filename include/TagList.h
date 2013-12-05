@@ -14,6 +14,7 @@ class TagList : public Tag
 {
 public:
     TagList(TagType::eTagType listType);
+    TagList(const std::string& tagName, TagType::eTagType listType);
     virtual ~TagList();
 
     /**

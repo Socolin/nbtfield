@@ -10,6 +10,12 @@ TagLong::TagLong(long long value)
 {
 }
 
+TagLong::TagLong(const std::string& tagName, long long value)
+    : Tag(tagName)
+    , value(value)
+{
+}
+
 TagLong::~TagLong()
 {
 }
@@ -42,3 +48,4 @@ void TagLong::Accept(NBTVisitor& v)
 }
 
 } /* namespace NBT */
+

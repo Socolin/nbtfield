@@ -13,6 +13,13 @@ TagIntArray::TagIntArray(size_t size)
     array = new int[size];
 }
 
+TagIntArray::TagIntArray(const std::string& tagName, size_t size)
+    : Tag(tagName)
+    , size(size)
+{
+    array = new int[size];
+}
+
 TagIntArray::~TagIntArray()
 {
     delete[] array;
@@ -61,4 +68,3 @@ void TagIntArray::Accept(NBTVisitor& v)
 }
 
 } /* namespace NBT */
-

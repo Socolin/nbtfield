@@ -9,6 +9,7 @@ class TagEnd : public Tag
 {
 public:
     TagEnd();
+    TagEnd(const std::string& tagName);
     virtual ~TagEnd();
 
     /**

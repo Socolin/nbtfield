@@ -10,6 +10,7 @@ class TagInt : public Tag
 {
 public:
     TagInt(int value);
+    TagInt(const std::string& tagName, int value);
     virtual ~TagInt();
 
     /**

@@ -10,6 +10,12 @@ TagShort::TagShort(short value)
 {
 }
 
+TagShort::TagShort(const std::string& tagName, short value)
+    : Tag(tagName)
+    , value(value)
+{
+}
+
 TagShort::~TagShort()
 {
 }
@@ -42,3 +48,4 @@ void TagShort::Accept(NBTVisitor& v)
 }
 
 } /* namespace NBT */
+

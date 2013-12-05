@@ -10,6 +10,7 @@ class TagByte : public Tag
 {
 public:
     TagByte(char value);
+    TagByte(const std::string& tagName, char value);
     virtual ~TagByte();
 
     /**

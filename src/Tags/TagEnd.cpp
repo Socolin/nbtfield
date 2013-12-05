@@ -9,6 +9,11 @@ TagEnd::TagEnd()
 {
 }
 
+TagEnd::TagEnd(const std::string& tagName)
+    : Tag(tagName)
+{
+}
+
 TagEnd::~TagEnd()
 {
 }

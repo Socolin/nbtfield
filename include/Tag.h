@@ -34,6 +34,7 @@ class Tag
 {
 public:
     Tag();
+    Tag(const std::string& tagName);
     virtual ~Tag();
 
     /**

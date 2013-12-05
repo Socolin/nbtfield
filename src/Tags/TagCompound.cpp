@@ -17,6 +17,11 @@ TagCompound::TagCompound()
 {
 }
 
+TagCompound::TagCompound(const std::string& tagName)
+    : Tag(tagName)
+{
+}
+
 TagCompound::~TagCompound()
 {
     for (auto itr : tagMap)

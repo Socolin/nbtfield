@@ -54,6 +54,17 @@ int main(int argc, char **argv) {
             std::cerr << "Error while saving file: " << file2.GetLastErrorMessage() << std::endl;
         else
             std::cout << "File saved: "  << filecopy2.GetFilename() << std::endl;
+
+        NBT::Tag* tagbuf = filecopy2.TakeRoot();
+        NBT::Buffer buffer(tagbuf);
+        buffer.Save();
+        uLongf size;
+        char* buf = buffer.GetCompressedBuffer(size);
+
+        NBT::Buffer buffer2((uint8_t*)buf, (int)size);
+        buffer2.Load();
+        NBT::Tag* tagbuf2 = buffer2.GetRoot();
+        tagbuf2->Accept(p);
     }
 
 }

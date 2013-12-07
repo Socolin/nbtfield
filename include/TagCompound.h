@@ -86,6 +86,79 @@ public:
     double GetDouble(const std::string &key, const double defaultValue) const;
     std::string GetString(const std::string &key, const std::string& defaultValue) const;
 
+    /**
+     * Create TagByteArray and add to tag, if another tag with same name is already
+     * in tag, the new replace, and old is delete
+     * @param name name of new tag
+     * @param data pointer to data to add
+     * @param size size of data to copy
+     */
+    void AddByteArray(const std::string& name, const char* data, const size_t size);
+
+    /**
+     * Create TagIntArray and add to tag, if another tag with same name is already
+     * in tag, the new replace, and old is delete
+     * @param name name of new tag
+     * @param data pointer to data to add
+     * @param size size of data to copy
+     */
+    void AddIntArray(const std::string& name, const int* data, const size_t size);
+
+    /**
+     * Create TagByte and add to tag, if another tag with same name is already
+     * in tag, the new replace, and old is delete
+     * @param name name of new tag
+     * @param value value of char
+     */
+    void AddByte(const std::string& name, const int value);
+
+    /**
+     * Create TagShort and add to tag, if another tag with same name is already
+     * in tag, the new replace, and old is delete
+     * @param name name of new tag
+     * @param value value of short
+     */
+    void AddShort(const std::string& name, const int value);
+
+    /**
+     * Create TagInt and add to tag, if another tag with same name is already
+     * in tag, the new replace, and old is delete
+     * @param name name of new tag
+     * @param value value of int
+     */
+    void AddInt(const std::string& name, const int value);
+
+    /**
+     * Create TagLong and add to tag, if another tag with same name is already
+     * in tag, the new replace, and old is delete
+     * @param name name of new tag
+     * @param value value of long
+     */
+    void AddLong(const std::string& name, const long long value);
+
+    /**
+     * Create TagFloat and add to tag, if another tag with same name is already
+     * in tag, the new replace, and old is delete
+     * @param name name of new tag
+     * @param value value of float
+     */
+    void AddFloat(const std::string& name, const float value);
+
+    /**
+     * Create TagDouble and add to tag, if another tag with same name is already
+     * in tag, the new replace, and old is delete
+     * @param name name of new tag
+     * @param value value of double
+     */
+    void AddDouble(const std::string& name, const double value);
+
+    /**
+     * Create String and add to tag, if another tag with same name is already
+     * in tag, the new replace, and old is delete
+     * @param name name of new tag
+     * @param value value of string
+     */
+    void AddString(const std::string& name, const std::string& value);
 private:
     std::map<std::string, Tag*> tagMap;
 };

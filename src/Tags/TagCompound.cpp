@@ -1,5 +1,7 @@
 #include "TagCompound.h"
 
+#include <cstring>
+
 #include "NBTVisitor.h"
 
 #include "TagByte.h"
@@ -9,6 +11,8 @@
 #include "TagFloat.h"
 #include "TagDouble.h"
 #include "TagString.h"
+#include "TagIntArray.h"
+#include "TagByteArray.h"
 
 namespace NBT
 {
@@ -168,6 +172,55 @@ std::string TagCompound::GetString(const std::string& key, const std::string& de
         return tag->GetValue();
     }
     return defaultValue;
+}
+
+void TagCompound::AddByteArray(const std::string& name, const char* data, const size_t size)
+{
+    TagByteArray* tag = new TagByteArray(name, size);
+    memcpy(tag->GetData(), data, size);
+    AddTag(tag);
+}
+
+void TagCompound::AddIntArray(const std::string& name, const int* data, const size_t size)
+{
+    TagIntArray* tag = new TagIntArray(name, size);
+    memcpy(tag->GetData(), data, size * sizeof (int));
+    AddTag(tag);
+}
+
+void TagCompound::AddByte(const std::string& name, const int value)
+{
+    AddTag(new TagByte(name, value));
+}
+
+void TagCompound::AddShort(const std::string& name, const int value)
+{
+    AddTag(new TagShort(name, value));
+}
+
+void TagCompound::AddInt(const std::string& name, const int value)
+{
+    AddTag(new TagInt(name, value));
+}
+
+void TagCompound::AddLong(const std::string& name, const long long value)
+{
+    AddTag(new TagLong(name, value));
+}
+
+void TagCompound::AddFloat(const std::string& name, const float value)
+{
+    AddTag(new TagFloat(name, value));
+}
+
+void TagCompound::AddDouble(const std::string& name, const double value)
+{
+    AddTag(new TagDouble(name, value));
+}
+
+void TagCompound::AddString(const std::string& name, const std::string& value)
+{
+    AddTag(new TagString(name, value));
 }
 
 } /* namespace NBT */

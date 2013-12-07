@@ -75,7 +75,8 @@ bool Buffer::Load()
     if (result != Z_STREAM_END && result!= Z_OK)
     {
         mode = MODE_NONE;
-        errorMessage = "Error while uncompressing data from buffer, bad formated buffer ?";
+        errorMessage = "Error while uncompressing data from buffer, bad formated buffer ? zlib: ";
+        errorMessage += zError(result);
         return false;
     }
 
@@ -113,8 +114,9 @@ bool Buffer::Save()
         preallocatedBufferSize = preallocBufferBaseSize;
     }
 
-    buffer = reinterpret_cast<char*>(preallocatedBufferSize);
+    buffer = reinterpret_cast<char*>(preallocatedBuffer);
     bufferSize = preallocatedBufferSize;
+    bufferPosition = 0;
 
     try
     {
@@ -123,12 +125,13 @@ bool Buffer::Save()
     catch (NBTException &e)
     {
         mode = MODE_NONE;
+        errorMessage = e.what();
         return false;
     }
 
     lastMode = MODE_WRITING;
     mode = MODE_NONE;
-    return false;
+    return true;
 }
 
 
@@ -140,9 +143,9 @@ char* Buffer::GetCompressedBuffer(uLongf& outLen)
             return nullptr;
     }
     outLen = bufferPosition + 64;
-    char* buffer = new char[outLen];
-    compress(reinterpret_cast<uint8_t*>(buffer), &outLen, reinterpret_cast<uint8_t*>(buffer), bufferPosition);
-    return buffer;
+    char* tmp_buffer = new char[outLen];
+    compress(reinterpret_cast<uint8_t*>(tmp_buffer), &outLen, reinterpret_cast<uint8_t*>(buffer), bufferPosition);
+    return tmp_buffer;
 
 }
 

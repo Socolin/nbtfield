@@ -129,7 +129,17 @@ int main(int argc, char **argv) {
                 return 1;
             }
         }
-        if (file.Save())
+        else if (type == "string")
+        {
+            NBT::TagString* tagString = tag->GetTagAs<NBT::TagString>();
+            if (tagString)
+                tagString->SetValue(argv[i]);
+            else
+            {
+                std::cerr << "Error, Bad tag type" << std::endl;
+                return 1;
+            }
+        }        if (file.Save())
         {
             std::cout << "Tag edited" << std::endl;
         }

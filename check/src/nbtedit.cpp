@@ -29,16 +29,56 @@ int main(int argc, char **argv) {
     {
          // Get the tag from file, then next file.GetRoot or file.TakeRoot will return nullptr
         NBT::Tag* tag = file.GetRoot();
+        NBT::Tag* oldtag = tag;
 
         for (; i < argc - 1; i++)
         {
             if (!tag)
             {
-                std::cerr << "Error, tag not found" << std::endl;
-                return 1;
+                if (i == argc - 2 && oldtag) {
+                    if (oldtag->GetType() == NBT::TagType::TAG_COMPOUND) {
+                        if (type == "byte")
+                         {
+                            tag = new NBT::TagByte(argv[i], 0);
+                         }
+                         else if (type == "short")
+                         {
+                             tag = new NBT::TagShort(argv[i], 0);
+                         }
+                         else if (type == "int")
+                         {
+                             tag = new NBT::TagInt(argv[i], 0);
+                         }
+                         else if (type == "long")
+                         {
+                             tag = new NBT::TagLong(argv[i], 0);
+                         }
+                         else if (type == "float")
+                         {
+                             tag = new NBT::TagFloat(argv[i], 0);
+                         }
+                         else if (type == "double")
+                         {
+                             tag = new NBT::TagDouble(argv[i], 0);
+                         }
+                         else if (type == "string")
+                         {
+                             tag = new NBT::TagString(argv[i], 0);
+                         } else {
+                             return 1;
+                         }
+                        NBT::TagCompound* parent = oldtag->GetTagAs<NBT::TagCompound>();
+                        parent->AddTag(tag);
+                    }
+                } else {
+                    std::cerr << "Error, tag not found" << std::endl;
+                    return 1;
+                }
+            } else {
+                oldtag = tag;
+                NBT::TagCompound* compound = tag->GetTagAs<NBT::TagCompound>();
+                tag = compound->GetTag(argv[i]);
             }
-            NBT::TagCompound* compound = tag->GetTagAs<NBT::TagCompound>();
-            tag = compound->GetTag(argv[i]);
         }
         if (list)
         {
@@ -139,7 +179,8 @@ int main(int argc, char **argv) {
                 std::cerr << "Error, Bad tag type" << std::endl;
                 return 1;
             }
-        }        if (file.Save())
+        }
+        if (file.Save())
         {
             std::cout << "Tag edited" << std::endl;
         }
